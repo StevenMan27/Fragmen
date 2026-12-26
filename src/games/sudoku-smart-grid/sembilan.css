@@ -39,7 +39,7 @@
 .sg-board-wrap { position: relative; width: var(--sg-board-max); }
 .sg-board {
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
+  grid-template-columns: 1fr;
   gap: 0;
   width: 100%;
   padding: 3px;
