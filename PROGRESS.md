@@ -2,8 +2,8 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 berjalan (`space-elevator` selesai; `boids-flock-simulator` sedang ditulis).
-- **Total game target:** 9/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`).
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 berjalan: `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid` selesai; `brick-breaker-overdrive` dan `kingdom-chronicles-rpg` sedang ditulis.
+- **Total game target:** 11/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`).
 - **File terakhir di-push:** `fix(campur): tata letak grid dua kolom dan tes e2e regresi semua game`.
 - **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 38/38, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus, CI GitHub Pages hijau.
 - **Tugas persis berikutnya:** selesaikan `dark-patterns-museum` lalu batch 2 (8 game), satu game satu subagent, satu game satu commit.
@@ -48,8 +48,8 @@ Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B
   - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
   - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah), `dark-patterns-museum` (Museum Gelap)
 - **Batch 2:**
-  - [x] `space-elevator` (Lift ke Langit)
-  - [ ] `boids-flock-simulator` (Kawanan), `sudoku-smart-grid`, `brick-breaker-overdrive`, `kingdom-chronicles-rpg`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`
+  - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan)
+  - [ ] `brick-breaker-overdrive` (Pecah), `kingdom-chronicles-rpg` (Kerajaan), `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`
 
 ### Tooling & tes
 
