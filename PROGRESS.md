@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship) sedang berjalan.
-- **Total game target:** 3/71 tertulis (`size-of-space`, `the-deep-sea`, `kata-lima-huruf` selesai dan ter-commit; `campur`, `rhythm-pulse-tapper`, `kinetic-sand-sandbox` sedang ditulis subagent).
-- **File terakhir di-push:** commit `feat(kata-lima-huruf)` dan `test(registry)`.
-- **Status gate:** tsc 0 error (folder siap), build lulus, unit 12/12, e2e 18/18, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus.
-- **Tugas persis berikutnya:** selesaikan batch 1 (8 flagship), satu game satu subagent, satu game satu commit, lalu batch 2-7.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 7 dari 8 selesai.
+- **Total game target:** 7/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`); `dark-patterns-museum` sedang ditulis subagent.
+- **File terakhir di-push:** `fix(campur): tata letak grid dua kolom dan tes e2e regresi semua game`.
+- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 38/38, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus, CI GitHub Pages hijau.
+- **Tugas persis berikutnya:** selesaikan `dark-patterns-museum` lalu batch 2 (8 game), satu game satu subagent, satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -22,7 +22,7 @@
 - [x] App: `router`, `AppLayout`, `App`, `main.tsx`, halaman stub (Meja, Arsip, Koleksi, Game, Kamu, Papan, Tentang, Kredit, 404)
 - [x] Build: `vite.config.ts`, `tsconfig.json`, `package.json`, `index.html`, `.env.example`, `.gitignore`, `knip.json`
 - [x] Brand: mark, wordmark, mask, favicon (svg/ico/png), apple touch, OG 1200x630, `manifest.webmanifest`, `robots.txt`
-- [x] CI: `ci.yml`, `deploy-pages.yml` (base `/Fragmen/`), `staticwebapp.config.json`
+- [x] CI: satu workflow `deploy-pages.yml` (semua gate + deploy, base `/Fragmen/`), `staticwebapp.config.json`
 - [x] Scripts: `check-slop`, `check-csp`, `check-contrast`, `gen-brand`, `audit-all`, `commit-one.ps1`
 - [x] Test: `tests/unit/engine.test.ts`, `tests/e2e/smoke.spec.ts`, `playwright.config.ts`
 - [x] Hapus seluruh kode v1: `src/games`, `src/app` lama, `src/engine` lama, `public/images`, dokumen root lama, `docs/specs`
@@ -40,9 +40,20 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (0/71)
+### Fase 2-5, Game (7/71)
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
+
+- **Batch 1 (flagship):**
+  - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
+  - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah)
+  - [ ] `dark-patterns-museum` (Museum Gelap)
+- **Batch 2-7:** belum mulai
+
+### Tooling & tes
+
+- [x] `scripts/wire-game.mjs`, `scripts/commit-game.mjs` (gate penuh: tsc seluruh repo, slop, build; menolak tree kotor)
+- [x] `tests/e2e/games.spec.ts`: satu tes otomatis per game siap x desktop/mobile (error konsol, ukuran, overflow, kontrol minimal 24px) + regresi tata letak campur
 
 ### Gate akhir per tahap
 
