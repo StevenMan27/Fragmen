@@ -220,7 +220,7 @@ export function Bench(p: BenchProps) {
                 {chip(item.id)}
                 <button
                   type="button"
-                  className="campur-pip campur-add"
+                  className="campur-pip"
                   aria-label={`Tambah ${item.name} ke papan`}
                   disabled={p.board.includes(item.id) || full}
                   onClick={() => p.onAdd(item.id)}

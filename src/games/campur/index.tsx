@@ -61,7 +61,6 @@ function TopBar({ found, total, query, onQuery, searchRef, onHint, onReset }: To
         <input
           ref={searchRef}
           type="search"
-          className="campur-search-input"
           placeholder="Cari benda"
           aria-label="Cari benda di koleksi"
           value={query}
