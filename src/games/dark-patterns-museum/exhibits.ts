@@ -9,7 +9,7 @@ export const EXHIBITS = [
     example: 'button',
     description:
       'Tombol besar berwarna paling mencolok sering kali bukan tombol yang kamu cari. Ia hanya iklan atau tautan sponsor yang ditempel di dekat tombol asli. Desain seperti ini membuat matamu mengira sedang mengonfirmasi sesuatu, padahal kamu membuka halaman lain.',
-    exampleLabel: 'Toko Contoh: tombol oranye terang di sebelah tombol asli.',
+    exampleLabel: 'Toko Contoh: tombol mencolok di sebelah tombol asli.',
     lesson: 'Cari tombol dengan kata kerja yang jelas dan warna yang konsisten, bukan yang paling mencolok.',
     quiz: {
       question: 'Apa ciri utama iklan yang berpura-pura menjadi tombol?',
@@ -68,7 +68,7 @@ export const EXHIBITS = [
     name: 'Cookie yang menyusahkan',
     example: 'cookie',
     description:
-      'Tombol Setujui semuanya besar dan hijau, sedangkan pilihan menolak disembunyikan di balik lapisan menu. Bahkan setelah menolak, spanduknya muncul lagi di setiap halaman. Kamu lelah lalu menyerah dan menekan tombol besar itu.',
+      'Tombol Setujui semuanya besar dan paling menonjol, sedangkan pilihan menolak disembunyikan di balik lapisan menu. Bahkan setelah menolak, spanduknya muncul lagi di setiap halaman. Kamu lelah lalu menyerah dan menekan tombol besar itu.',
     exampleLabel: 'Contoh spanduk cookie: tombol terima mudah, tombol tolak berlapis.',
     lesson: 'Penolakan yang membutuhkan lebih banyak klik daripada persetujuan adalah pilihan yang berat sebelah.',
     quiz: {
