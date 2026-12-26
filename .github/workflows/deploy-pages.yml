@@ -41,6 +41,9 @@ jobs:
       - name: Check CSP
         run: npm run check:csp
 
+      - name: Check game CSS classes
+        run: npm run check:classes
+
       - name: Check contrast
         run: npm run check:contrast
 

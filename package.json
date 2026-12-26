@@ -12,6 +12,7 @@
     "lint:dead": "knip --no-progress",
     "lint:slop": "node scripts/check-slop.mjs",
     "check:csp": "node scripts/check-csp.mjs",
+    "check:classes": "node scripts/check-classes.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "gen:assets:map": "node scripts/gen-asset-map.mjs",

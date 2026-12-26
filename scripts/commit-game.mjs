@@ -86,6 +86,7 @@ run(`node scripts/wire-game.mjs ${slug}`);
 const steps = [
   ['slop game', `node scripts/check-slop.mjs src/games/${slug}`],
   ['slop registry', 'node scripts/check-slop.mjs src/registry'],
+  ['classes game', `node scripts/check-classes.mjs src/games/${slug}`],
   ['build', 'npm run build'],
   ['unit', 'npx vitest run'],
 ];
