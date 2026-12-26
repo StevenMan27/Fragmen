@@ -87,7 +87,9 @@ function drawFlock(ctx: CanvasRenderingContext2D, w: World, dpr: number, night: 
   const vx = w.vx;
   const vy = w.vy;
   const area = (w.width * w.height) / (1280 * 720);
-  const scale = Math.min(1.2, Math.max(0.72, Math.sqrt(area))) * dpr;
+  // Local bird units are CSS pixels; a 4.5-unit silhouette was invisible on a
+  // full-width stage, so draw the flock at 2.3x (body about 10 CSS px long).
+  const scale = Math.min(1.2, Math.max(0.72, Math.sqrt(area))) * dpr * 2.3;
   const layers = night ? NIGHT_LAYERS : DAY_LAYERS;
   const count = Math.min(n, COS.length);
 
