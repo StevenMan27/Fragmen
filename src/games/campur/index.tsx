@@ -11,6 +11,8 @@ import { Bench, DRAG_MIME, HelpPanel, ResetPanel, ResultStrip, Slots } from './P
 import { Starfield } from './Starfield';
 import { useCampur, useKeyboardShortcuts } from './useCampur';
 import './campur.css';
+import './campur-parts.css';
+import './campur-motion.css';
 
 const FALLBACK_META: GameMeta = {
   slug: 'campur',
@@ -221,26 +223,6 @@ export default function Campur() {
             mixable={Boolean(game.slots[0] && game.slots[1] && game.slots[0] !== game.slots[1])}
             onDropItem={onDropItem}
           />
-          <Bench
-            board={game.board}
-            discovered={game.discovered}
-            inSlot={game.inSlot}
-            onToggle={game.toggleItem}
-            onAdd={game.addBoard}
-            onRemove={game.removeBoard}
-            onDragStart={setDragId}
-            onDragEnd={() => setDragId(null)}
-            onDropMix={onDropMix}
-            dragId={dragId}
-            boardIn={boardIn}
-            over={over}
-            onBoardDragOver={onBoardDragOver}
-            onBoardDragLeave={onBoardDragLeave}
-            onBoardDrop={onBoardDrop}
-            query={query}
-            onShuffle={game.shuffleBoard}
-            pins={pin}
-          />
           <ResultStrip last={game.lastResult} fresh={fresh} />
           {game.banner ? (
             <p className="campur-banner" data-kind={bannerKind} key={game.banner.nonce} role="status">
@@ -254,6 +236,27 @@ export default function Campur() {
             </p>
           ) : null}
         </div>
+
+        <Bench
+          board={game.board}
+          discovered={game.discovered}
+          inSlot={game.inSlot}
+          onToggle={game.toggleItem}
+          onAdd={game.addBoard}
+          onRemove={game.removeBoard}
+          onDragStart={setDragId}
+          onDragEnd={() => setDragId(null)}
+          onDropMix={onDropMix}
+          dragId={dragId}
+          boardIn={boardIn}
+          over={over}
+          onBoardDragOver={onBoardDragOver}
+          onBoardDragLeave={onBoardDragLeave}
+          onBoardDrop={onBoardDrop}
+          query={query}
+          onShuffle={game.shuffleBoard}
+          pins={pin}
+        />
       </div>
 
       <div className="campur-status" aria-hidden="true">

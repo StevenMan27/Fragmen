@@ -24,11 +24,18 @@ test('filter kategori menyaring kartu', async ({ page }) => {
   await expect(page.locator('.game-card')).toHaveCount(11);
 });
 
-test('halaman game stub bisa dibuka dari kartu', async ({ page }) => {
+test('halaman game asli bisa dibuka dari kartu', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: /Main Kata,/ }).click();
   await expect(page).toHaveURL(/\/g\/kata-lima-huruf$/);
-  await expect(page.getByRole('heading', { level: 2 })).toContainText('Kata');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kata');
+  await expect(page.locator('.game-canvas-host')).toBeVisible();
+});
+
+test('kartu game yang belum ditulis membuka halaman segera hadir', async ({ page }) => {
+  await page.goto('/g/life-stats');
+  await expect(page.locator('.game-coming-title')).toContainText('sedang dipindahkan');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ukur');
 });
 
 test('halaman 404 tampil untuk slug asing', async ({ page }) => {

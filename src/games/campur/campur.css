@@ -1,10 +1,8 @@
 /* Campur - a dark alchemy lab. Everything is scoped under .campur-root; the
    starfield canvas sits behind a thin glass bench. Items are pale chips with
    dark ink so names stay above 7:1 whatever the page theme.
-   This file: root, top bar, sidebar. Item, bench, result, banner and layout
-   styles are chained in via @import so they always load after this file. */
-
-@import './campur-parts.css';
+   index.tsx imports the three files in order (base, parts, motion/layout) so the
+   cascade never depends on @import inlining order. */
 
 .campur-root {
   position: relative;
@@ -36,8 +34,8 @@
   padding: var(--space-3);
   grid-template-areas:
     'top'
-    'bench'
-    'side';
+    'side'
+    'bench';
 }
 
 /* ---------- Top bar: counter, search, actions ---------- */
@@ -148,10 +146,11 @@
   color: #ffffff;
 }
 
-/* ---------- Sidebar: slots, bench, hint ---------- */
+/* ---------- Sidebar: slots, result, hint ---------- */
 .campur-side {
   grid-area: side;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   min-height: 0;
   align-content: start;
