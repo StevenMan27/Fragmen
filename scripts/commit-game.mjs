@@ -42,8 +42,20 @@ const fail = (message) => {
   process.exit(1);
 };
 
-const dirtyRegistry = run('git status --porcelain -- src/registry/gamesRegistry.ts');
-if (dirtyRegistry) fail('gamesRegistry.ts punya perubahan belum di-commit; bersihkan dulu.');
+// Registry edits are allowed only on this game's own entry line(s), so a
+// game-specific metadata fix (for example turning audio on) ships with the game.
+const registryDiff = output('git diff --unified=0 -- src/registry/gamesRegistry.ts');
+if (registryDiff.ok) {
+  const changedLines = registryDiff.text
+    .split(/\r?\n/)
+    .filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
+  const foreign = changedLines.filter((line) => !line.includes(`entry('${slug}'`));
+  if (foreign.length > 0) {
+    console.error('commit-game: gamesRegistry.ts punya perubahan di luar entri game ini; commit dulu:');
+    for (const line of foreign) console.error(`  ${line}`);
+    process.exit(1);
+  }
+}
 
 // Uncommitted paths outside this game's folder: only unfinished game folders are allowed.
 const wired = new Set(
