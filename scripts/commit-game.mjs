@@ -1,16 +1,19 @@
 // Commits one finished game plus ONLY its own registry loader line.
 // Usage: node scripts/commit-game.mjs <slug> "<Nama game>"
 //
-// Gate before committing (all must pass, nothing is filtered out):
-//   1. tsc --noEmit clean for the WHOLE repo. A half-written sibling folder would
-//      make tsc stop at parse errors and hide semantic errors elsewhere, so this
-//      script refuses to run while any other game folder is unfinished.
+// Gate before committing:
+//   1. tsc --noEmit: zero errors in this game's folder, the registry and all
+//      shared code. Another game folder may still be mid-write with semantic
+//      errors, but NOT with syntax errors: a TS1xxx parse error makes tsc skip
+//      semantic checks program-wide, so any TS1xxx outside this folder blocks.
 //   2. check-slop on the game folder and the registry.
 //   3. Production build succeeds.
+//   4. Unit tests pass.
+// Uncommitted changes outside this game folder are allowed only inside other
+// unfinished game folders (untracked or modified under src/games/<other>/).
 // If the gate fails the wiring is reverted and nothing is committed.
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { fromRoot } from './lib/assets.mjs';
 
 const slug = process.argv[2];
@@ -34,47 +37,42 @@ const output = (cmd) => {
     return { ok: false, text: String(error.stdout ?? '') + String(error.stderr ?? '') };
   }
 };
-
-const dirty = run('git status --porcelain -- src/registry/gamesRegistry.ts');
-if (dirty) {
-  console.error('commit-game: gamesRegistry.ts punya perubahan belum di-commit; bersihkan dulu.');
+const fail = (message) => {
+  console.error(`commit-game: ${message}`);
   process.exit(1);
-}
+};
 
-// The gate below typechecks the working tree, but only this game's folder is committed.
-// So any other change in the tree could mask a failure in the commit itself: refuse to run.
-const changed = run('git status --porcelain')
-  .split(/\r?\n/)
-  .filter(Boolean)
-  .map((line) => line.slice(3).trim())
-  .filter((path) => !path.startsWith(`src/games/${slug}/`) && path !== `src/games/${slug}`);
-if (changed.length > 0) {
-  console.error('commit-game: ada perubahan di luar folder game ini; commit dulu supaya gate menguji isi commit:');
-  for (const path of changed) console.error(`  ${path}`);
-  process.exit(1);
-}
+const dirtyRegistry = run('git status --porcelain -- src/registry/gamesRegistry.ts');
+if (dirtyRegistry) fail('gamesRegistry.ts punya perubahan belum di-commit; bersihkan dulu.');
 
-// Only finished game folders (wired with a loader) may sit uncommitted.
+// Uncommitted paths outside this game's folder: only unfinished game folders are allowed.
 const wired = new Set(
   run('git grep -h -o "games/[a-z0-9-]*/index" -- src/registry/gamesRegistry.ts')
     .split(/\r?\n/)
     .map((line) => line.replace(/^games\//, '').replace(/\/index$/, '')),
 );
-const pending = readdirSync(fromRoot('src/games'), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && entry.name !== slug && !wired.has(entry.name))
-  .map((entry) => entry.name);
-if (pending.length > 0) {
-  console.error(`commit-game: folder game belum selesai di tree: ${pending.join(', ')}`);
-  console.error('commit-game: selesaikan atau keluarkan dulu sebelum commit, supaya tsc bisa dipercaya.');
+const changed = run('git status --porcelain')
+  .split(/\r?\n/)
+  .filter(Boolean)
+  .map((line) => line.slice(3).trim().replace(/\\/g, '/'));
+const blockers = changed.filter((path) => {
+  if (path === `src/games/${slug}` || path.startsWith(`src/games/${slug}/`)) return false;
+  const match = path.match(/^src\/games\/([a-z0-9-]+)(?:\/|$)/);
+  const other = match ? match[1] : null;
+  return !other || wired.has(other);
+});
+if (blockers.length > 0) {
+  console.error('commit-game: ada perubahan di luar folder game ini; commit dulu supaya gate menguji isi commit:');
+  for (const path of blockers) console.error(`  ${path}`);
   process.exit(1);
 }
 
 run(`node scripts/wire-game.mjs ${slug}`);
 const steps = [
-  ['typecheck', 'npx tsc --noEmit'],
   ['slop game', `node scripts/check-slop.mjs src/games/${slug}`],
   ['slop registry', 'node scripts/check-slop.mjs src/registry'],
   ['build', 'npm run build'],
+  ['unit', 'npx vitest run'],
 ];
 let failure = null;
 for (const [label, cmd] of steps) {
@@ -85,6 +83,29 @@ for (const [label, cmd] of steps) {
   }
   console.log(`gate ${label}: lulus`);
 }
+
+if (!failure) {
+  const tsc = output('npx tsc --noEmit');
+  if (!tsc.ok) {
+    const lines = tsc.text.split(/\r?\n/).filter((line) => /error TS\d+/.test(line));
+    const bad = [];
+    for (const line of lines) {
+      const at = line.indexOf('error TS');
+      const code = line.slice(at + 'error TS'.length, at + 'error TS'.length + 4);
+      const file = line.slice(0, line.indexOf('(')).replace(/\\/g, '/');
+      const isSyntax = code.startsWith('1');
+      const inThisGame = file.startsWith(`src/games/${slug}/`);
+      const inRegistry = file.startsWith('src/registry/');
+      const inOtherGame = /^src\/games\/[a-z0-9-]+\//.test(file);
+      if (inThisGame || inRegistry || !inOtherGame || isSyntax) bad.push(line);
+    }
+    if (bad.length > 0) failure = `typecheck:\n${bad.slice(0, 20).join('\n')}`;
+    else console.log(`gate typecheck: lulus (${lines.length} error semantik di folder game lain yang belum selesai)`);
+  } else {
+    console.log('gate typecheck: lulus');
+  }
+}
+
 if (failure) {
   console.error('commit-game: gate gagal, membatalkan wiring');
   run('git checkout -- src/registry/gamesRegistry.ts');
@@ -96,9 +117,7 @@ run(`git add -- src/games/${slug} src/registry/gamesRegistry.ts`);
 const msg = `feat(${slug}): rewrite ${name} v2`;
 run(`git -c user.name=StevenMan27 -c user.email=stevenman27@users.noreply.github.com commit -q -m "${msg}"`);
 const pushed = output('git push -q origin HEAD');
-if (!pushed.ok) {
-  console.error('commit-game: push gagal, cek HEAD vs origin');
-}
+if (!pushed.ok) console.error('commit-game: push gagal, cek HEAD vs origin');
 const head = run('git rev-parse HEAD');
 const origin = run('git rev-parse origin/phase-0-foundation');
 console.log(`${msg} -> ${head.slice(0, 7)} ${head === origin ? 'sinkron' : 'BELUM SINKRON'}`);
