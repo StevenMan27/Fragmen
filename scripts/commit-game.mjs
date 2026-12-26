@@ -63,11 +63,14 @@ const wired = new Set(
     .split(/\r?\n/)
     .map((line) => line.replace(/^games\//, '').replace(/\/index$/, '')),
 );
-const changed = run('git status --porcelain')
-  .split(/\r?\n/)
+const changed = [
+  ...run('git diff --name-only HEAD').split(/\r?\n/),
+  ...run('git ls-files --others --exclude-standard').split(/\r?\n/),
+]
   .filter(Boolean)
-  .map((line) => line.slice(3).trim().replace(/\\/g, '/'));
+  .map((path) => path.replace(/\\/g, '/'));
 const blockers = changed.filter((path) => {
+  if (path === 'src/registry/gamesRegistry.ts') return false; // checked above, entry-scoped
   if (path === `src/games/${slug}` || path.startsWith(`src/games/${slug}/`)) return false;
   const match = path.match(/^src\/games\/([a-z0-9-]+)(?:\/|$)/);
   const other = match ? match[1] : null;
