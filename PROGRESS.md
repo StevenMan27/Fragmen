@@ -2,8 +2,8 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 7 dari 8 selesai.
-- **Total game target:** 7/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`); `dark-patterns-museum` sedang ditulis subagent.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 mulai (`space-elevator` sedang ditulis).
+- **Total game target:** 8/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`).
 - **File terakhir di-push:** `fix(campur): tata letak grid dua kolom dan tes e2e regresi semua game`.
 - **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 38/38, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus, CI GitHub Pages hijau.
 - **Tugas persis berikutnya:** selesaikan `dark-patterns-museum` lalu batch 2 (8 game), satu game satu subagent, satu game satu commit.
@@ -44,16 +44,16 @@
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
-- **Batch 1 (flagship):**
+- **Batch 1 (flagship):** semua selesai
   - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
-  - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah)
-  - [ ] `dark-patterns-museum` (Museum Gelap)
-- **Batch 2-7:** belum mulai
+  - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah), `dark-patterns-museum` (Museum Gelap)
+- **Batch 2-7:** sedang berjalan (`space-elevator` menulis)
 
 ### Tooling & tes
 
-- [x] `scripts/wire-game.mjs`, `scripts/commit-game.mjs` (gate penuh: tsc seluruh repo, slop, build; menolak tree kotor)
+- [x] `scripts/wire-game.mjs`, `scripts/commit-game.mjs` (gate penuh: tsc seluruh repo, slop, kelas CSS, build, unit; menolak tree kotor)
 - [x] `tests/e2e/games.spec.ts`: satu tes otomatis per game siap x desktop/mobile (error konsol, ukuran, overflow, kontrol minimal 24px) + regresi tata letak campur
+- [x] `scripts/check-classes.mjs`: setiap kelas lokal di TSX game wajib punya selector CSS (cegah tombol tanpa gaya seperti kasus museum)
 
 ### Gate akhir per tahap
 
