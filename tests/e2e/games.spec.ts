@@ -42,6 +42,14 @@ for (const slug of SLUGS) {
         : [];
       const tiny = controls
         .filter((el) => {
+          // WCAG 2.5.8 exempts links inline in a text flow (e.g. photo credits)
+          // from the 24px minimum: only standalone targets count. A flex caption
+          // blockifies its anchor, so judge by the caption container, not display.
+          if (el.tagName === 'A') {
+            const parent = el.parentElement;
+            const inCaption = Boolean(parent && (parent.tagName === 'FIGCAPTION' || /caption|credit/i.test(parent.className)));
+            if (inCaption) return false;
+          }
           const r = el.getBoundingClientRect();
           const style = getComputedStyle(el);
           return r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && (r.width < 24 || r.height < 24);
