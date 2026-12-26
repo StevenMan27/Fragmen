@@ -82,6 +82,54 @@ for (const slug of SLUGS) {
   });
 }
 
+// Canvas-led games must paint their subject, not just a background. Measured at
+// 1440x900: boids 2.34%, deep sea 9.5%, space 6%, lift 44%, valley 74%, rhythm 99%.
+// (kinetic-sand-sandbox is empty until sand is dropped and campur's canvas is a
+// decorative starfield, so they are not listed.)
+const CANVAS_INK: Record<string, number> = {
+  'boids-flock-simulator': 0.015,
+  'the-deep-sea': 0.03,
+  'size-of-space': 0.02,
+  'space-elevator': 0.1,
+  'pixel-valley-sim': 0.2,
+  'rhythm-pulse-tapper': 0.3,
+};
+
+for (const [slug, minRatio] of Object.entries(CANVAS_INK)) {
+  test(`${slug}: kanvas menggambar elemen utamanya`, async ({ page }) => {
+    await page.goto(`/g/${slug}`);
+    const close = page.getByRole('button', { name: /Tutup|Mengerti|Mulai|Paham/ });
+    if (await close.count()) await close.first().click().catch(() => {});
+    await page.waitForTimeout(1200);
+
+    const painted = await page.evaluate(() => {
+      const canvas = document.querySelector('.game-canvas-host canvas');
+      if (!(canvas instanceof HTMLCanvasElement)) return -1;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return -1;
+      const { width, height } = canvas;
+      if (width === 0 || height === 0) return -1;
+      const data = ctx.getImageData(0, 0, width, height).data;
+      const br = data[0] ?? 240;
+      const bg = data[1] ?? 240;
+      const bb = data[2] ?? 240;
+      let hits = 0;
+      let total = 0;
+      for (let y = 0; y < height; y += 4) {
+        for (let x = 0; x < width; x += 4) {
+          const i = (y * width + x) * 4;
+          total += 1;
+          const diff = Math.abs((data[i] ?? 0) - br) + Math.abs((data[i + 1] ?? 0) - bg) + Math.abs((data[i + 2] ?? 0) - bb);
+          if (diff > 60) hits += 1;
+        }
+      }
+      return hits / total;
+    });
+
+    expect(painted, `kanvas ${slug} hampir kosong, elemen utama tidak terlihat`).toBeGreaterThan(minRatio);
+  });
+}
+
 test('campur: dua wadah lega dan tombol campur selebar barisnya', async ({ page }, testInfo) => {
   await page.goto('/g/campur');
   await page.waitForTimeout(500);
