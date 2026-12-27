@@ -251,7 +251,7 @@ export default function DoublePendulumChaos() {
       aria-label="Ayun, bandul ganda"
       tabIndex={-1}
       data-calm={reducedMotion ? 'true' : 'false'}
-      data-phase={mode}
+      data-phase={status === 'dijeda' ? 'paused' : mode}
     >
       <Stage canvasRef={canvasRef} viewRef={viewRef} onResize={onResize} onDown={onDown} onMove={onMove} onUp={onUp} onHover={onHover} />
       <Hud
