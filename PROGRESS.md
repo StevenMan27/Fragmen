@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`).
-- **Total game target:** 26/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`).
-- **File terakhir di-push:** `fix(tests): beri ruang muat chunk lazy game di e2e agar tidak flaky`.
-- **Status gate:** tsc 0 error, build lulus, unit 62/62, e2e 88/88 (26 game ter-wire x desktop/mobile + smoke + regresi + kanvas), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `e1e3ece`.
-- **Tugas persis berikutnya:** mulai Batch 4 dari `nonogram-matrix`, satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 4 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`).
+- **Total game target:** 31/71 selesai dan ter-commit (Batch 1-3 = 26 game, ditambah `nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
+- **File terakhir di-push:** `test(tower-of-hanoi-speedrun): unit test 255 langkah, rekor, reset, dan parseSave`.
+- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (termasuk unit test baru untuk `lights-out-grid`, `nonogram-matrix`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `9412c5f`.
+- **Tugas persis berikutnya:** lanjut Batch 4 (`laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`), satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -40,9 +40,9 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (26/71)
+### Fase 2-5, Game (31/71)
 
-Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
+Batch mengikuti blueprint `plan/games/BATCH_4.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
 - **Batch 1 (flagship):** semua selesai
   - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
@@ -52,6 +52,9 @@ Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B
 - **Batch 3:**
   - [x] `earth-speed` (Seberapa Cepat Kita), `universe-forecast` (Prakiraan Semesta), `paper-fold-to-moon` (Lipat ke Bulan), `zero-g-lander` (Pendarat), `gravity-slingshot` (Ketapel Gravitasi), `galactic-merchant-odyssey` (Kapal Dagang), `game-of-life-studio` (Sel), `double-pendulum-chaos` (Ayun)
   - [x] `sound-wave-lab` (Getar), `mastermind-codebreaker` (Kode)
+- **Batch 4:**
+  - [x] `nonogram-matrix` (Pola), `lights-out-grid` (Padam), `sokoban-warehouse` (Gudang), `tower-of-hanoi-speedrun` (Menara)
+  - [ ] `laser-mirror-labyrinth` (Pantul), `circuit-flow-connect` (Sirkuit), `hex-territory-capture` (Wilayah), `sliding-2048-plus` (Geser), `minesweeper-tactical` (Ranah)
 
 ### Tooling & tes
 
