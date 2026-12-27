@@ -21,13 +21,15 @@ import {
 } from './economy';
 import type { AssetId, GameState } from './types';
 
-const COMMIT_EVERY = 0.1;
-const HISTORY_EVERY = 0.25;
-const SAVE_EVERY = 1000;
-const ANNOUNCE_EVERY = 2500;
-const WHIRR_EVERY = 220;
-const COIN_EVERY = 420;
-const ALARM_EVERY = 1500;
+// The accumulator below counts seconds (dt comes from useGameLoop in seconds);
+// timers passed to setInterval count milliseconds. The suffixes keep them apart.
+const COMMIT_EVERY_S = 0.1;
+const HISTORY_EVERY_S = 0.25;
+const SAVE_EVERY_S = 1;
+const ANNOUNCE_EVERY_S = 2.5;
+const WHIRR_EVERY_MS = 220;
+const COIN_EVERY_MS = 420;
+const ALARM_EVERY_MS = 1500;
 
 function isSpaceKey(event: { key: string }): boolean {
   return event.key === ' ' || event.key === 'Spacebar';
@@ -116,26 +118,27 @@ export function useCetak(): CetakEngine {
     clearSoundTimers();
     whirr();
     coin();
-    whirrRef.current = window.setInterval(whirr, WHIRR_EVERY);
-    coinRef.current = window.setInterval(coin, COIN_EVERY);
+    whirrRef.current = window.setInterval(whirr, WHIRR_EVERY_MS);
+    coinRef.current = window.setInterval(coin, COIN_EVERY_MS);
   }, [clearSoundTimers]);
 
   useEffect(() => () => clearSoundTimers(), [clearSoundTimers]);
 
   useEffect(() => {
-    const onVisibility = () => { if (document.hidden) stopPrinting(); };
-    const onBlur = () => stopPrinting();
+    // Autosave ticks once a second; on leave (hidden, blur, pagehide) save the
+    // latest state so a reload never loses the last fraction of a second.
+    const persist = () => { stopPrinting(); saveGame(stateRef.current); };
+    const onVisibility = () => { if (document.hidden) persist(); };
     document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('pagehide', onBlur);
+    window.addEventListener('blur', persist);
+    window.addEventListener('pagehide', persist);
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('pagehide', onBlur);
+      window.removeEventListener('blur', persist);
+      window.removeEventListener('pagehide', persist);
+      saveGame(stateRef.current);
     };
   }, [stopPrinting]);
-
-  useEffect(() => () => { saveGame(stateRef.current); }, []);
 
   useGameLoop((dt) => {
     if (rootRef.current?.parentElement?.getAttribute('data-paused') === 'true') {
@@ -154,7 +157,8 @@ export function useCetak(): CetakEngine {
     acc.save += dt;
     acc.announce += dt;
     let updated = next;
-    if (acc.history >= HISTORY_EVERY) {
+    // The accumulator below tracks seconds; convert the ms timer period first.
+    if (acc.history >= HISTORY_EVERY_S) {
       acc.history = 0;
       const history = [...next.history, next.priceLevel];
       updated = { ...next, history: history.length > HISTORY_MAX ? history.slice(history.length - HISTORY_MAX) : history };
@@ -166,16 +170,16 @@ export function useCetak(): CetakEngine {
       soundRef.current.sequence([392, 311, 247, 196], { duration: 0.4, type: 'triangle', gain: 0.14, gap: 0.16 });
       setNotice('Hiperinflasi meruntuhkan nilai uang. Mulai lagi dari awal.');
       setAnnounce(`Uang tidak berharga. Inflasi ${formatInflation(updated.inflation)}.`);
-    } else if (acc.announce >= ANNOUNCE_EVERY) {
+    } else if (acc.announce >= ANNOUNCE_EVERY_S) {
       acc.announce = 0;
       setAnnounce(announceLine(updated));
     }
 
-    if (acc.commit >= COMMIT_EVERY || isCollapsed(updated)) {
+    if (acc.commit >= COMMIT_EVERY_S || isCollapsed(updated)) {
       acc.commit = 0;
       setState(updated);
     }
-    if (acc.save >= SAVE_EVERY) {
+    if (acc.save >= SAVE_EVERY_S) {
       acc.save = 0;
       saveGame(updated);
     }
@@ -235,7 +239,7 @@ export function useCetak(): CetakEngine {
     const api = soundRef.current;
     const ring = () => api.sequence([880, 660, 880, 660], { duration: 0.16, type: 'square', gain: 0.06, gap: 0.16 });
     ring();
-    const id = window.setInterval(ring, ALARM_EVERY);
+    const id = window.setInterval(ring, ALARM_EVERY_MS);
     return () => window.clearInterval(id);
   }, [hyper, muted]);
 

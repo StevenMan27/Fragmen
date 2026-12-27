@@ -207,6 +207,8 @@ export function formatCompactId(value: number): string {
 }
 
 export function formatRupiah(value: number): string {
+  // Harga di bawah Rp 100 bergerak halus; bulatkan ke rupiah utuh di atasnya.
+  if (Number.isFinite(value) && value > 0 && value < 100) return `Rp ${formatDecimal(value, 2)}`;
   return `Rp ${formatCompactId(value)}`;
 }
 
