@@ -9,12 +9,12 @@ import { clamp, wrap } from '../../engine/math';
 import { clampInt } from '../../engine/save';
 import { useSound } from '../../engine/sound';
 import { useGameAsset } from '../../lib/useGameAsset';
-import { LEVELS, WIN_NOTES, loadProgress, saveProgress } from './levels';
+import { LEVELS, WIN_NOTES, loadProgress, saveProgress, statusText } from './levels';
 import { MIN_POWER, createShip, createView, defaultAim, emit, nearestGap, predictPath, stepFlight, stepParticles } from './physics';
 import { Slingshot, renderScene } from './Slingshot';
 import type { Scene } from './Slingshot';
 import type { Aim, Level, LoseReason, Particle, ShipState, Status, TrailPoint } from './types';
-import { Hint, Hud, IntroPanel, LostPanel, META, Tools, WonPanel, statusText } from './ui';
+import { Hint, Hud, IntroPanel, LostPanel, META, Tools, WonPanel } from './ui';
 import './ketapel.css';
 
 const KEY_MAP: Record<string, string> = {
