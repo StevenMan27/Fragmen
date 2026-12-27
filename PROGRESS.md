@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 3 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`); berikutnya `zero-g-lander`, `gravity-slingshot`, dst.
-- **Total game target:** 19/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`).
-- **File terakhir di-push:** `feat(universe-forecast): rewrite Prakiraan Semesta v2`.
-- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 74/74, npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `5eb169f`.
-- **Tugas persis berikutnya:** selesaikan 7 game Batch 3 lainnya (`zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`), satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 4 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`); `gravity-slingshot` sedang ditulis, lalu 5 lainnya.
+- **Total game target:** 20/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`).
+- **File terakhir di-push:** `test(zero-g-lander): unit test jalur mendarat mulus di 54 kombinasi dan jatuh bebas yang tabrakan`.
+- **Status gate:** tsc 0 error, build lulus, unit 14/14, e2e 76/76, npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `2095129`.
+- **Tugas persis berikutnya:** selesaikan 6 game Batch 3 lainnya (`gravity-slingshot` sedang ditulis, lalu `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`), satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -40,7 +40,7 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (19/71)
+### Fase 2-5, Game (20/71)
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
@@ -50,8 +50,8 @@ Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B
 - **Batch 2:** semua selesai
   - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan), `kingdom-chronicles-rpg` (Kerajaan), `brick-breaker-overdrive` (Pecah), `printing-money` (Cetak Uang), `lofi-beat-sequencer` (Irama), `asteroid-impact-lab` (Hantaman)
 - **Batch 3:**
-  - [x] `earth-speed` (Seberapa Cepat Kita), `universe-forecast` (Prakiraan Semesta), `paper-fold-to-moon` (Lipat ke Bulan)
-  - [ ] `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`
+  - [x] `earth-speed` (Seberapa Cepat Kita), `universe-forecast` (Prakiraan Semesta), `paper-fold-to-moon` (Lipat ke Bulan), `zero-g-lander` (Pendarat)
+  - [ ] `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`
 
 ### Tooling & tes
 
