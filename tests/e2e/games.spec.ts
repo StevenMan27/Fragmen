@@ -100,6 +100,8 @@ for (const [slug, minRatio] of Object.entries(CANVAS_INK)) {
     await page.goto(`/g/${slug}`);
     const close = page.getByRole('button', { name: /Tutup|Mengerti|Mulai|Paham/ });
     if (await close.count()) await close.first().click().catch(() => {});
+    // Tunggu game lazy selesai me-render kanvasnya sebelum mengukur piksel.
+    await page.locator('.game-canvas-host canvas').first().waitFor({ state: 'attached' });
     await page.waitForTimeout(1200);
 
     const painted = await page.evaluate(() => {
@@ -132,10 +134,13 @@ for (const [slug, minRatio] of Object.entries(CANVAS_INK)) {
 
 test('campur: dua wadah lega dan tombol campur selebar barisnya', async ({ page }, testInfo) => {
   await page.goto('/g/campur');
-  await page.waitForTimeout(500);
+  // Game dimuat lazy; tunggu wadah benar-benar ter-render sebelum mengukur, jangan pakai jeda tetap.
+  await page.locator('.campur-slot').first().waitFor({ state: 'attached' });
+  await expect(page.locator('.campur-slot')).toHaveCount(2);
   // Guide modal bisa terbuka di kunjungan pertama; tutup dulu.
   const close = page.getByRole('button', { name: /Tutup|Close/ });
-  if (await close.count()) await close.first().click();
+  if (await close.count()) await close.first().click().catch(() => {});
+  await page.locator('dialog[open]').waitFor({ state: 'detached' }).catch(() => {});
 
   const m = await page.evaluate(() => {
     const slots = document.querySelector('.campur-slots');
