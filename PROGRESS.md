@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 8 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`); `sound-wave-lab` sedang ditulis, lalu `mastermind-codebreaker`.
-- **Total game target:** 24/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`).
-- **File terakhir di-push:** `fix(double-pendulum-chaos): fase ikut jeda shell agar pil status tidak tetap menyala`.
-- **Status gate:** tsc 0 error, build lulus, unit 44/44, e2e 84/84 (24 game ter-wire x desktop/mobile + smoke + regresi + kanvas), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `2e3620d`.
-- **Tugas persis berikutnya:** selesaikan 2 game Batch 3 lainnya (`sound-wave-lab` sedang ditulis, lalu `mastermind-codebreaker`), satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`).
+- **Total game target:** 26/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`).
+- **File terakhir di-push:** `fix(tests): beri ruang muat chunk lazy game di e2e agar tidak flaky`.
+- **Status gate:** tsc 0 error, build lulus, unit 62/62, e2e 88/88 (26 game ter-wire x desktop/mobile + smoke + regresi + kanvas), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `e1e3ece`.
+- **Tugas persis berikutnya:** mulai Batch 4 dari `nonogram-matrix`, satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -40,7 +40,7 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (24/71)
+### Fase 2-5, Game (26/71)
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
@@ -51,7 +51,7 @@ Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B
   - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan), `kingdom-chronicles-rpg` (Kerajaan), `brick-breaker-overdrive` (Pecah), `printing-money` (Cetak Uang), `lofi-beat-sequencer` (Irama), `asteroid-impact-lab` (Hantaman)
 - **Batch 3:**
   - [x] `earth-speed` (Seberapa Cepat Kita), `universe-forecast` (Prakiraan Semesta), `paper-fold-to-moon` (Lipat ke Bulan), `zero-g-lander` (Pendarat), `gravity-slingshot` (Ketapel Gravitasi), `galactic-merchant-odyssey` (Kapal Dagang), `game-of-life-studio` (Sel), `double-pendulum-chaos` (Ayun)
-  - [ ] `sound-wave-lab`, `mastermind-codebreaker`
+  - [x] `sound-wave-lab` (Getar), `mastermind-codebreaker` (Kode)
 
 ### Tooling & tes
 
