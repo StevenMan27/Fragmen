@@ -1,0 +1,249 @@
+/* Pola - nonogram berpapan kertas: petunjuk di tepi, sel piksel di tengah. Semua warna dari token. */
+
+.pola-root {
+  --pola-cat: var(--cat, var(--accent));
+  --pola-cell: 26px;
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: var(--space-3) 0 var(--space-8);
+  color: var(--ink-1);
+  touch-action: manipulation;
+  user-select: none;
+}
+.pola-root * { min-width: 0; }
+.pola-root button { touch-action: manipulation; font-family: inherit; }
+.pola-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kepala */
+.pola-head { display: grid; gap: var(--space-1); max-width: 64ch; }
+.pola-kicker { font: 700 var(--text-2xs) / 1.4 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--pola-cat); }
+.pola-title { font: 600 clamp(22px, 4.6vw, 30px) / var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-tight); color: var(--ink-1); }
+.pola-lede { font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+
+/* Susunan */
+.pola-layout { display: grid; gap: var(--space-4); align-items: start; }
+.pola-main { display: grid; gap: var(--space-3); width: min(100%, 620px); margin-inline: auto; }
+.pola-side { display: grid; gap: var(--space-3); align-content: start; width: min(100%, 620px); margin-inline: auto; }
+.pola-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.pola-puzzle-name { display: inline-flex; align-items: baseline; gap: var(--space-2); font: 600 var(--text-md) / 1.3 var(--font-display); color: var(--ink-1); }
+.pola-puzzle-size { font: 500 var(--text-xs) / 1.3 var(--font-mono); color: var(--ink-3); }
+.pola-meta-actions { display: flex; align-items: center; gap: var(--space-2); }
+.pola-btn { padding: 0 var(--space-3); white-space: nowrap; }
+.pola-btn svg, .pola-icon-btn svg { flex: none; }
+.pola-icon-btn { flex: none; width: 44px; padding: 0; }
+.pola-paused { padding: var(--space-2) var(--space-3); border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-2); font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.pola-prompt { min-height: 1.5em; font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.pola-scroll-hint { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+@media (min-width: 900px) { .pola-scroll-hint { display: none; } }
+
+/* Papan: gulir mendatar hanya di dalam kartu papan, halaman tidak ikut melebar */
+.pola-board {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-lift);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-3) transparent;
+}
+.pola-board[data-size='15'] { --pola-cell: 24px; }
+.pola-board-grid {
+  display: grid;
+  grid-template-columns: var(--pola-rowclue) auto;
+  grid-template-rows: var(--pola-colclue) auto;
+  width: max-content;
+  margin-inline: auto;
+}
+.pola-corner { grid-column: 1; grid-row: 1; }
+.pola-colclues { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(var(--pola-n), var(--pola-cell)); }
+.pola-rowclues { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(var(--pola-n), var(--pola-cell)); }
+
+/* Petunjuk */
+.pola-colclue {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1px;
+  padding-bottom: 6px;
+  font: 600 var(--text-2xs) / 1.25 var(--font-mono);
+  color: var(--ink-2);
+  transition: color var(--dur-2) var(--ease-out);
+}
+.pola-rowclue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-right: 8px;
+  font: 600 var(--text-xs) / 1.25 var(--font-mono);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.pola-clue-num { font-variant-numeric: tabular-nums; }
+.pola-colclue[data-status='ok'], .pola-rowclue[data-status='ok'] { color: color-mix(in srgb, var(--ink-3) 45%, transparent); }
+.pola-colclue[data-status='over'], .pola-rowclue[data-status='over'] { color: var(--danger); text-decoration: line-through; }
+
+/* Kisi sel */
+.pola-grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-3);
+  border-left: 1px solid var(--line-3);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pola-row { display: grid; grid-template-columns: repeat(var(--pola-n), var(--pola-cell)); }
+.pola-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--pola-cell);
+  height: var(--pola-cell);
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--paper-0);
+  color: var(--ink-1);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pola-cell[data-edge-c='true'] { box-shadow: inset -1px 0 0 var(--line-3); }
+.pola-cell[data-edge-r='true'] { box-shadow: inset 0 -1px 0 var(--line-3); }
+.pola-cell[data-edge-c='true'][data-edge-r='true'] { box-shadow: inset -1px 0 0 var(--line-3), inset 0 -1px 0 var(--line-3); }
+.pola-cell:hover { background: var(--paper-1); }
+.pola-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 2; }
+.pola-grid:focus-within .pola-cell[data-cursor='true'] { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 2; }
+.pola-tile { display: block; width: 100%; height: 100%; background: var(--ink-1); animation: pola-pop var(--dur-2) var(--ease-out-soft); }
+.pola-cell[data-state='1'] { background: var(--ink-1); }
+.pola-cell[data-state='1']:hover { background: var(--ink-2); }
+.pola-mark { display: block; color: var(--ink-4); pointer-events: none; animation: pola-pop var(--dur-1) var(--ease-out-soft); }
+.pola-board[data-solved='true'] .pola-tile { animation: pola-glow var(--dur-4) var(--ease-out-soft); }
+
+/* Panel hasil di kolom utama */
+.pola-main .game-over { padding: var(--space-2) 0 0; }
+
+/* Samping: kendali, pemilih pola, statistik, pintasan, sampul */
+.pola-control { display: grid; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pola-control-group { display: grid; gap: 6px; }
+.pola-control-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.pola-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-2); }
+.pola-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: 600 var(--text-xs) / 1.2 var(--font-ui);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.pola-seg-btn:hover:not(:disabled) { color: var(--ink-1); }
+.pola-seg-btn[aria-pressed='true'] { border-color: var(--line-2); background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-lift); }
+.pola-seg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pola-seg-btn svg { flex: none; }
+
+.pola-picker { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pola-picker-title { font: 600 var(--text-sm) / var(--leading-snug) var(--font-display); color: var(--ink-1); }
+.pola-picker-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pola-puzzle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  background: var(--paper-1);
+  font: 500 var(--text-xs) / 1.25 var(--font-ui);
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.pola-puzzle-btn:hover:not(:disabled) { border-color: var(--line-3); color: var(--ink-1); }
+.pola-puzzle-btn[aria-current='true'] { border-color: var(--pola-cat); background: color-mix(in srgb, var(--pola-cat) 10%, var(--paper-0)); color: var(--ink-1); font-weight: 600; }
+.pola-puzzle-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.pola-puzzle-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pola-puzzle-done { flex: none; display: inline-grid; place-items: center; color: var(--ok); }
+
+.pola-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pola-stat { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-0); }
+.pola-stat-label { font: 600 var(--text-2xs) / 1.3 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); }
+.pola-stat-value { font: 600 var(--text-sm) / 1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+
+.pola-keys { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pola-keys-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.pola-keys-list { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.pola-key-item { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.pola-kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); box-shadow: 0 1.5px 0 var(--line-3); background: var(--paper-1); font: 600 var(--text-2xs) / 1.4 var(--font-mono); color: var(--ink-2); text-align: center; white-space: nowrap; }
+
+.pola-figure-card { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pola-figure { display: grid; gap: 6px; margin: 0; }
+.pola-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.pola-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
+.pola-credit a { color: inherit; }
+.pola-guide-open { justify-self: start; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); }
+
+/* Panduan dan konfirmasi */
+.pola-guide { display: grid; gap: var(--space-3); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.pola-guide-lead { font-size: var(--text-md); color: var(--ink-1); }
+.pola-guide-rules { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: decimal; }
+.pola-guide-rules strong { color: var(--ink-1); }
+.pola-guide-note { padding: var(--space-2) var(--space-3); border-left: 3px solid var(--pola-cat); border-radius: var(--radius-sm); background: var(--paper-2); font-size: var(--text-xs); color: var(--ink-2); }
+.pola-guide-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px 12px; font: 400 var(--text-xs) / 1.8 var(--font-ui); color: var(--ink-2); }
+.pola-guide-keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pola-guide-foot { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.pola-guide-start { justify-self: start; }
+.pola-confirm { display: grid; gap: var(--space-4); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.pola-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+
+/* Gerak */
+@keyframes pola-pop { from { transform: scale(0.62); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+@keyframes pola-glow { 0% { transform: scale(0.9); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+/* Lebar: sel membesar di layar lapang; papan 15 x 15 tetap muat di kartu gulir */
+@media (min-width: 420px) {
+  .pola-board { padding: var(--space-4); }
+  .pola-board[data-size='10'] { --pola-cell: 34px; }
+  .pola-board[data-size='15'] { --pola-cell: 28px; }
+}
+@media (min-width: 900px) {
+  .pola-root { gap: var(--space-5); padding-top: var(--space-4); }
+  .pola-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: var(--space-5); }
+  .pola-main, .pola-side { width: 100%; margin-inline: 0; }
+  .pola-main { max-width: 620px; justify-self: center; }
+  .pola-board[data-size='10'] { --pola-cell: 38px; }
+  .pola-board[data-size='15'] { --pola-cell: 32px; }
+}
+
+/* Gerak dikurangi: semua animasi dan transisi mati, papan tetap langsung terbaca */
+@media (prefers-reduced-motion: reduce) {
+  .pola-root *, .pola-root *::before, .pola-root *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion='1'] .pola-root *,
+html[data-reduced-motion='1'] .pola-root *::before,
+html[data-reduced-motion='1'] .pola-root *::after,
+.pola-root[data-calm='true'] *,
+.pola-root[data-calm='true'] *::before,
+.pola-root[data-calm='true'] *::after { animation: none !important; transition: none !important; }
