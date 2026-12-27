@@ -1,0 +1,291 @@
+/* Kerajaan: kastil, langit musim, kartu keputusan, dan kronik. Semua di bawah .kerajaan-root. */
+
+.kerajaan-root {
+  --kerajaan-castle: #b45309;
+  --kerajaan-castle-soft: #d97706;
+  --kerajaan-sky: #fef3c7;
+  --kerajaan-sky-2: #fde68a;
+  --kerajaan-hill: #f59e0b;
+  --kerajaan-hill-back: #fcd34d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-6);
+  touch-action: manipulation;
+}
+.kerajaan-root[data-season='dingin'] {
+  --kerajaan-sky: #dbeafe;
+  --kerajaan-sky-2: #bfdbfe;
+  --kerajaan-hill: #93c5fd;
+  --kerajaan-hill-back: #bfdbfe;
+  --kerajaan-castle: #92400e;
+  --kerajaan-castle-soft: #b45309;
+}
+[data-theme='dark'] .kerajaan-root {
+  --kerajaan-sky: #3b2f1c;
+  --kerajaan-sky-2: #2a2116;
+  --kerajaan-hill: #6b4a1f;
+  --kerajaan-hill-back: #52391a;
+  --kerajaan-castle: #d97706;
+  --kerajaan-castle-soft: #f59e0b;
+}
+[data-theme='dark'] .kerajaan-root[data-season='dingin'] {
+  --kerajaan-sky: #1e2a3d;
+  --kerajaan-sky-2: #16202f;
+  --kerajaan-hill: #3b5578;
+  --kerajaan-hill-back: #2c4260;
+  --kerajaan-castle: #f59e0b;
+  --kerajaan-castle-soft: #fbbf24;
+}
+
+.kerajaan-root *:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kepala */
+.kerajaan-head { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); align-items: start; }
+.kerajaan-head-copy { display: grid; gap: 2px; min-width: 0; }
+.kerajaan-kicker { font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--cat); }
+.kerajaan-year { font: 600 var(--text-2xl) / var(--leading-tight) var(--font-display); color: var(--ink-1); }
+.kerajaan-year-num { font-variant-numeric: tabular-nums; }
+.kerajaan-year-of { font: 500 var(--text-md) / 1 var(--font-ui); color: var(--ink-3); }
+.kerajaan-sub { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+.kerajaan-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-1); }
+.kerajaan-season {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 32px; padding: 0 var(--space-3);
+  border: 1px solid var(--line-2); border-radius: 9999px; background: var(--paper-0);
+  font: 600 var(--text-xs) / 1 var(--font-ui); color: var(--ink-2);
+}
+.kerajaan-icon-btn {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-0);
+  color: var(--ink-2); cursor: pointer;
+  transition: border-color var(--dur-1) ease-out, background-color var(--dur-1) ease-out;
+}
+.kerajaan-icon-btn:hover { border-color: var(--line-3); background: var(--paper-2); }
+.kerajaan-icon-btn[aria-pressed='true'] { border-color: var(--cat); color: var(--ink-1); }
+.kerajaan-progress { grid-column: 1 / -1; height: 6px; border-radius: 9999px; background: var(--paper-3); overflow: hidden; }
+.kerajaan-progress-bar { display: block; height: 100%; border-radius: 9999px; background: var(--kerajaan-castle); transition: width var(--dur-3) var(--ease-out); }
+
+/* Langit dan kastil */
+.kerajaan-scene {
+  position: relative; overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--radius-lg);
+  background: var(--kerajaan-sky);
+  box-shadow: var(--shadow-lift);
+  transition: background-color var(--dur-4) var(--ease-out);
+}
+.kerajaan-castle { width: 100%; height: auto; aspect-ratio: 320 / 130; }
+.kerajaan-hill-back { fill: var(--kerajaan-hill-back); }
+.kerajaan-hill { fill: var(--kerajaan-hill); }
+.kerajaan-wall { fill: var(--kerajaan-castle-soft); }
+.kerajaan-tower { fill: var(--kerajaan-castle); }
+.kerajaan-roof { fill: var(--cat); }
+.kerajaan-window { fill: var(--kerajaan-sky); }
+.kerajaan-gate { fill: var(--ink-1); }
+.kerajaan-flagpole { fill: var(--ink-1); }
+.kerajaan-flag { fill: var(--cat); }
+.kerajaan-road { fill: var(--kerajaan-hill-back); }
+.kerajaan-flake { fill: var(--paper-0); opacity: 0.9; }
+.kerajaan-root[data-calm='false'] .kerajaan-flakes { animation: kerajaan-snow 5s linear infinite; }
+.kerajaan-root[data-calm='false'] .kerajaan-flag { transform-origin: 161px 30px; animation: kerajaan-wave 2.4s ease-in-out infinite alternate; }
+
+/* Kisi utama */
+.kerajaan-grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.kerajaan-main { display: grid; gap: var(--space-3); min-width: 0; }
+
+/* Catatan bendahara */
+.kerajaan-notes {
+  display: grid; gap: 2px; padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-1); border-left: 3px solid var(--kerajaan-castle);
+  border-radius: var(--radius-sm); background: var(--paper-0);
+}
+.kerajaan-note { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+
+/* Kartu keputusan */
+.kerajaan-card {
+  display: grid; gap: var(--space-3); padding: var(--space-4);
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--paper-0);
+  box-shadow: var(--shadow-lift);
+  animation: kerajaan-card-in 260ms var(--ease-out) both;
+}
+.kerajaan-root[data-calm='true'] .kerajaan-card { animation: kerajaan-fade-in 180ms var(--ease-out) both; }
+.kerajaan-card-kicker {
+  display: flex; align-items: center; gap: var(--space-2);
+  font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--cat);
+}
+.kerajaan-card-badge {
+  margin-left: auto; padding: 2px var(--space-2); border: 1px solid var(--line-2); border-radius: 9999px;
+  font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-wide); color: var(--ink-2);
+}
+.kerajaan-card-title { font: 600 var(--text-xl) / var(--leading-snug) var(--font-display); color: var(--ink-1); }
+.kerajaan-card-body { font: 400 var(--text-sm) / var(--leading-loose) var(--font-ui); color: var(--ink-2); }
+.kerajaan-card-hint { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+
+.kerajaan-options { display: grid; gap: var(--space-2); }
+.kerajaan-option {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 52px;
+  padding: var(--space-2) var(--space-3); text-align: left;
+  border: 1px solid var(--line-2); border-radius: var(--radius-md); background: var(--paper-1);
+  color: var(--ink-1); font: 500 var(--text-sm) / var(--leading-snug) var(--font-ui); cursor: pointer;
+  transition: border-color var(--dur-1) ease-out, background-color var(--dur-1) ease-out, transform var(--dur-1) ease-out;
+}
+.kerajaan-option:hover { border-color: var(--line-3); background: var(--paper-2); }
+.kerajaan-option:active { transform: translateY(1px); }
+.kerajaan-option[aria-checked='true'] { border-color: var(--kerajaan-castle); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--kerajaan-castle); }
+.kerajaan-option-key {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-0);
+  font: 600 var(--text-xs) / 1 var(--font-mono); color: var(--ink-2);
+}
+.kerajaan-option[aria-checked='true'] .kerajaan-option-key { border-color: var(--kerajaan-castle); color: var(--ink-1); }
+.kerajaan-option-label { flex: 1; min-width: 0; }
+.kerajaan-option-cost { flex: none; font: 500 var(--text-2xs) / 1 var(--font-mono); color: var(--ink-3); }
+
+.kerajaan-advance { justify-self: start; }
+.kerajaan-advance .kbd { background: transparent; border-color: currentColor; color: inherit; }
+
+/* Akibat */
+.kerajaan-effects { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.kerajaan-effect {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: var(--paper-1);
+}
+.kerajaan-effect[data-tone='baik'] { border-color: var(--ok); }
+.kerajaan-effect[data-tone='buruk'] { border-color: var(--danger); }
+.kerajaan-effect-label { display: inline-flex; align-items: center; gap: var(--space-1); font: 600 var(--text-xs) / 1 var(--font-ui); color: var(--ink-2); }
+.kerajaan-effect[data-tone='baik'] .kerajaan-effect-label { color: var(--ok); }
+.kerajaan-effect[data-tone='buruk'] .kerajaan-effect-label { color: var(--danger); }
+.kerajaan-effect-value { font: 600 var(--text-sm) / 1 var(--font-mono); color: var(--ink-1); }
+.kerajaan-effect-flat { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+
+/* Panel status */
+.kerajaan-panel {
+  display: grid; gap: var(--space-4); padding: var(--space-4);
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--paper-0);
+}
+.kerajaan-takhta { display: grid; gap: 2px; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-1); }
+.kerajaan-takhta-name { display: flex; align-items: center; gap: var(--space-2); font: 600 var(--text-md) / var(--leading-snug) var(--font-display); color: var(--ink-1); }
+.kerajaan-takhta-meta { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+.kerajaan-takhta-heir { font: 500 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+
+.kerajaan-stats { display: grid; gap: var(--space-3); }
+.kerajaan-stat { display: grid; gap: var(--space-1); }
+.kerajaan-stat-head { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-2); }
+.kerajaan-stat-label { font: 600 var(--text-xs) / 1 var(--font-ui); letter-spacing: var(--tracking-wide); }
+.kerajaan-stat-flag {
+  margin-left: auto; padding: 1px var(--space-2); border-radius: 9999px;
+  font: 600 var(--text-2xs) / 1.4 var(--font-ui); text-transform: uppercase; letter-spacing: var(--tracking-wide);
+  background: var(--paper-3); color: var(--ink-2);
+}
+.kerajaan-stat[data-level='waspada'] .kerajaan-stat-flag { background: var(--paper-3); color: var(--ink-1); }
+.kerajaan-stat[data-level='bahaya'] .kerajaan-stat-flag { background: var(--paper-3); color: var(--danger); }
+.kerajaan-stat-value { display: flex; align-items: baseline; gap: var(--space-2); font: 600 var(--text-xl) / 1 var(--font-mono); color: var(--ink-1); }
+.kerajaan-stat-delta { font: 600 var(--text-xs) / 1 var(--font-mono); }
+.kerajaan-stat-delta[data-dir='naik'] { color: var(--ok); }
+.kerajaan-stat-delta[data-dir='turun'] { color: var(--danger); }
+.kerajaan-root[data-calm='false'] .kerajaan-stat-value { animation: kerajaan-pop 220ms var(--ease-out) both; }
+.kerajaan-meter { display: block; height: 6px; border-radius: 9999px; background: var(--paper-3); overflow: hidden; }
+.kerajaan-meter > span { display: block; height: 100%; border-radius: 9999px; background: var(--kerajaan-castle); transition: width var(--dur-3) var(--ease-out); }
+.kerajaan-stat[data-level='waspada'] .kerajaan-meter > span { background: var(--kerajaan-castle); }
+.kerajaan-stat[data-level='bahaya'] .kerajaan-meter > span { background: var(--danger); }
+.kerajaan-stat[data-level='bahaya'] .kerajaan-stat-label { color: var(--danger); }
+
+/* Pajak */
+.kerajaan-tax { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--line-1); }
+.kerajaan-tax-label { font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.kerajaan-tax-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
+.kerajaan-tax-btn {
+  display: grid; justify-items: center; gap: 1px; min-height: 44px; padding: var(--space-1);
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-1);
+  color: var(--ink-2); font: 600 var(--text-sm) / 1 var(--font-ui); cursor: pointer;
+  transition: border-color var(--dur-1) ease-out, background-color var(--dur-1) ease-out;
+}
+.kerajaan-tax-btn:hover:not(:disabled) { border-color: var(--line-3); }
+.kerajaan-tax-btn[aria-pressed='true'] { border-color: var(--kerajaan-castle); background: var(--accent-soft); color: var(--ink-1); }
+.kerajaan-tax-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.kerajaan-tax-note { font: 400 var(--text-2xs) / 1 var(--font-ui); color: var(--ink-3); }
+
+/* Kronik */
+.kerajaan-chronicle { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--line-1); }
+.kerajaan-chronicle-title { display: flex; align-items: center; gap: var(--space-2); font: 600 var(--text-sm) / var(--leading-snug) var(--font-display); color: var(--ink-1); }
+.kerajaan-chronicle-empty { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+.kerajaan-log { display: grid; gap: var(--space-2); max-height: 280px; overflow-y: auto; padding-right: var(--space-1); }
+.kerajaan-log-item {
+  display: grid; gap: 2px; padding: var(--space-2); border-left: 3px solid var(--line-3);
+  border-radius: var(--radius-sm); background: var(--paper-1);
+}
+.kerajaan-log-item[data-tone='baik'] { border-left-color: var(--ok); }
+.kerajaan-log-item[data-tone='buruk'] { border-left-color: var(--danger); }
+.kerajaan-log-year { font: 600 var(--text-2xs) / 1 var(--font-mono); text-transform: uppercase; color: var(--ink-3); }
+.kerajaan-log-text { font: 400 var(--text-xs) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+
+/* Hasil akhir */
+.kerajaan-final { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: var(--space-2); width: 100%; }
+.kerajaan-final-item { display: grid; gap: 2px; padding: var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-1); }
+.kerajaan-final-item dt { font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.kerajaan-final-item dd { margin: 0; font: 600 var(--text-lg) / 1 var(--font-mono); color: var(--ink-1); }
+
+/* Fade pergantian tahun */
+.kerajaan-yearfade {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none;
+  background: var(--kerajaan-sky);
+  animation: kerajaan-yearfade 400ms var(--ease-out) both;
+}
+.kerajaan-yearfade-num { font: 600 var(--text-3xl) / 1 var(--font-display); color: var(--ink-1); }
+
+/* Catatan bawah dan menu */
+.kerajaan-shortcuts { font: 400 var(--text-xs) / var(--leading-loose) var(--font-ui); color: var(--ink-3); }
+.kerajaan-shortcuts .kbd { margin: 0 2px; }
+.kerajaan-menu, .kerajaan-reset { display: grid; gap: var(--space-3); }
+.kerajaan-menu p, .kerajaan-reset p { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+.kerajaan-menu-list { display: grid; gap: var(--space-2); }
+.kerajaan-menu-list li { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+.kerajaan-menu-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+
+@keyframes kerajaan-card-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kerajaan-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kerajaan-pop {
+  0% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes kerajaan-yearfade {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes kerajaan-snow {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(10px); }
+}
+@keyframes kerajaan-wave {
+  from { transform: skewY(0deg) scaleX(1); }
+  to { transform: skewY(-4deg) scaleX(0.9); }
+}
+
+@media (min-width: 860px) {
+  .kerajaan-grid { grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); }
+  .kerajaan-panel { position: sticky; top: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  .kerajaan-head { grid-template-columns: 1fr; }
+  .kerajaan-head-actions { justify-content: flex-start; }
+  .kerajaan-option { flex-wrap: wrap; }
+  .kerajaan-option-cost { margin-left: 40px; }
+  .kerajaan-option { gap: var(--space-2); padding: var(--space-3) var(--space-2); }
+  .kerajaan-option-label { flex: 1 1 60%; }
+  .kerajaan-card { padding: var(--space-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kerajaan-card, .kerajaan-stat-value, .kerajaan-yearfade, .kerajaan-flakes, .kerajaan-flag { animation: none; }
+  .kerajaan-meter > span, .kerajaan-progress-bar, .kerajaan-scene, .kerajaan-option, .kerajaan-icon-btn, .kerajaan-tax-btn { transition: none; }
+}
