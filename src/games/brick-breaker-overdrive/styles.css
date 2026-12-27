@@ -1,0 +1,234 @@
+/* Pecah: panggung gelap, HUD tipis di atas, lapangan kanvas memenuhi sisa tinggi. */
+.pecah-root {
+  --pecah-ink: #f5f1ea;
+  --pecah-mute: #c9c1b3;
+  --pecah-line: rgb(245 241 234 / 0.2);
+  --pecah-accent: #fdba74;
+  --pecah-strong: #c2410c;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0a09;
+  color: var(--pecah-ink);
+  user-select: none;
+}
+.pecah-hud {
+  display: grid;
+  flex: none;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--pecah-line);
+  border-radius: var(--radius-lg);
+  background: #14110e;
+}
+.pecah-hud-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'score tools' 'stats stats';
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.pecah-score { grid-area: score; display: grid; gap: 2px; min-width: 0; }
+.pecah-label {
+  font: 600 var(--text-2xs) / 1.3 var(--font-ui);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--pecah-mute);
+}
+.pecah-score-value {
+  font: 600 clamp(1.5rem, 5vw, 2rem) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+  color: var(--pecah-ink);
+}
+.pecah-best { font: 500 var(--text-2xs) / 1.3 var(--font-mono); color: var(--pecah-mute); }
+.pecah-stats {
+  grid-area: stats;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--pecah-line);
+}
+.pecah-stat,
+.pecah-lives { display: grid; gap: 2px; margin: 0; }
+.pecah-stat-value {
+  font: 600 var(--text-md) / 1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pecah-ink);
+}
+.pecah-lives { grid-template-columns: auto auto; align-items: center; gap: 2px var(--space-2); }
+.pecah-lives .pecah-label { grid-column: 1 / -1; }
+.pecah-hearts { display: inline-flex; align-items: center; gap: 3px; }
+.pecah-heart-on { color: #fb923c; fill: #fb923c; }
+.pecah-heart-off { color: #8a8074; fill: none; }
+.pecah-lives-num { font: 600 var(--text-sm) / 1.2 var(--font-mono); color: var(--pecah-ink); }
+.pecah-tools { grid-area: tools; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+.pecah-tools .pecah-tool.btn {
+  width: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--pecah-ink);
+}
+.pecah-tools .pecah-tool.btn[aria-pressed='true'] {
+  border-color: var(--pecah-accent);
+  background: rgb(194 65 12 / 0.35);
+  color: #ffffff;
+}
+.pecah-tools .pecah-tool.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pecah-root :focus-visible { outline: 2px solid var(--pecah-accent); outline-offset: 2px; }
+.pecah-badges { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.pecah-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px var(--space-2);
+  border: 1px solid var(--pecah-line);
+  border-radius: 9999px;
+  font: 500 var(--text-2xs) / 1.4 var(--font-ui);
+  color: var(--pecah-ink);
+  white-space: nowrap;
+}
+.pecah-badge-go {
+  border-color: var(--pecah-accent);
+  background: var(--pecah-strong);
+  color: #ffffff;
+  font-weight: 600;
+}
+.pecah-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--pecah-line);
+  border-radius: var(--radius-lg);
+  background: #0b0a09;
+  touch-action: none;
+  cursor: none;
+}
+.pecah-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.pecah-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: rgb(11 10 9 / 0.78);
+  cursor: default;
+}
+.pecah-panel {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 420px);
+  padding: var(--space-5);
+  border: 1px solid var(--pecah-line);
+  border-radius: var(--radius-lg);
+  background: #17140f;
+  box-shadow: var(--shadow-float);
+  animation: pecah-panel-in 200ms var(--ease-out) both;
+}
+.pecah-kicker {
+  margin: 0;
+  font: 600 var(--text-2xs) / 1.4 var(--font-mono);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--pecah-accent);
+}
+.pecah-panel-title {
+  margin: 0;
+  font: 600 var(--text-xl) / var(--leading-snug) var(--font-display);
+  color: var(--pecah-ink);
+}
+.pecah-panel-text {
+  margin: 0;
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+  color: var(--pecah-mute);
+}
+.pecah-panel-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pecah-panel-actions .btn-primary { border-color: var(--pecah-strong); background: var(--pecah-strong); color: #ffffff; }
+.pecah-panel-actions .btn-primary:hover:not(:disabled) { border-color: #9a3412; background: #9a3412; }
+.pecah-panel-actions .btn-secondary { border-color: var(--pecah-line); background: transparent; color: var(--pecah-ink); }
+.pecah-panel-actions .btn-secondary:hover:not(:disabled) { border-color: var(--pecah-accent); background: rgb(245 241 234 / 0.08); }
+.pecah-score-big {
+  margin: 0;
+  font: 600 clamp(2rem, 8vw, 2.75rem) / 1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--pecah-ink);
+}
+.pecah-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+.pecah-result > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--pecah-line);
+  border-radius: var(--radius-sm);
+}
+.pecah-result dt {
+  font: 600 var(--text-2xs) / 1.4 var(--font-ui);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--pecah-mute);
+}
+.pecah-result dd { margin: 0; font: 600 var(--text-lg) / 1.2 var(--font-mono); color: var(--pecah-ink); }
+.pecah-hint {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font: 500 var(--text-xs) / 1.4 var(--font-ui);
+  color: var(--pecah-mute);
+}
+.pecah-hint .kbd { border-color: var(--pecah-line); background: #17140f; color: var(--pecah-ink); }
+.pecah-hint-sep { width: 4px; height: 4px; border-radius: 9999px; background: var(--pecah-mute); }
+.pecah-guide {
+  display: grid;
+  gap: var(--space-3);
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+  color: var(--ink-2);
+}
+.pecah-guide p { margin: 0; }
+.pecah-guide ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+.pecah-guide-note { color: var(--ink-3); }
+@keyframes pecah-panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 720px) {
+  .pecah-root { padding: var(--space-3) var(--space-5) var(--space-4); }
+  .pecah-hud-main {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'score stats tools';
+    gap: var(--space-5);
+  }
+  .pecah-stats { justify-content: center; padding-top: 0; border-top: 0; }
+  .pecah-hint { display: flex; }
+  .pecah-stage { cursor: ew-resize; }
+}
+@media (max-height: 640px) {
+  .pecah-stats { padding-top: var(--space-1); }
+  .pecah-score-value { font-size: 1.375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pecah-panel { animation: none; }
+}
+html[data-reduced-motion='1'] .pecah-panel { animation: none; }
