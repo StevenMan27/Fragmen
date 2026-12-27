@@ -29,8 +29,9 @@ for (const slug of SLUGS) {
 
     await page.goto(`/g/${slug}`);
     const host = page.locator('.game-canvas-host');
-    await expect(host).toBeVisible();
-    await expect(host.locator(':scope > *').first()).toBeVisible();
+    // Chunk lazy game bisa lambat di mesin sibuk (banyak worker paralel); beri ruang muat.
+    await expect(host).toBeVisible({ timeout: 15_000 });
+    await expect(host.locator(':scope > *').first()).toBeVisible({ timeout: 15_000 });
     await page.waitForTimeout(700);
 
     const report = await page.evaluate(() => {
