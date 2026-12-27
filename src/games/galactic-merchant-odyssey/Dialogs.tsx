@@ -56,27 +56,6 @@ export function CoverCard({ cover, onHelp }: { cover: AssetRef | undefined; onHe
   );
 }
 
-export function HeroBanner({ asset }: { asset: AssetRef }) {
-  const credit = creditLabel(asset);
-  const href = creditHref(asset);
-  return (
-    <figure className="dagang-banner">
-      <img className="dagang-banner-img" src={assetSrc(asset, 'hero')} alt={asset.alt} width={1920} height={823} decoding="async" />
-      {credit ? (
-        <figcaption className="dagang-banner-cap">
-          {href ? (
-            <a className="dagang-banner-link" href={href} target="_blank" rel="noopener noreferrer">
-              {credit}
-            </a>
-          ) : (
-            credit
-          )}
-        </figcaption>
-      ) : null}
-    </figure>
-  );
-}
-
 export function GuideDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Modal open={open} title="Cara bermain Kapal Dagang" onClose={onClose}>

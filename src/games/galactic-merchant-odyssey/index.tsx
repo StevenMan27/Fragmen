@@ -9,7 +9,7 @@ import type { SoundApi } from '../../engine/sound';
 import { useGameAsset } from '../../lib/useGameAsset';
 import { GAMES } from '../../registry/gamesRegistry';
 import type { GameMeta } from '../../registry/types';
-import { BankruptDialog, CoverCard, GuideDialog, HeroBanner, ResetDialog, WonDialog } from './Dialogs';
+import { BankruptDialog, CoverCard, GuideDialog, ResetDialog, WonDialog } from './Dialogs';
 import { Hud, LogPanel, Market, RoutePanel, Upgrades } from './Panels';
 import { StarMap } from './StarMap';
 import {
@@ -102,7 +102,6 @@ export default function GalacticMerchantOdyssey() {
   const { reducedMotion } = useApp();
   const sound = useSound();
   const cover = useGameAsset(META, 'cover');
-  const hero = useGameAsset(META, 'hero');
   const [state, setState] = useState<State>(() => loadSave());
   const [selectedId, setSelectedId] = useState<string>('');
   const [focused, setFocused] = useState<string>(FIRST_COMMODITY);
@@ -233,7 +232,6 @@ export default function GalacticMerchantOdyssey() {
       role="region"
       aria-label="Kapal Dagang"
     >
-      {hero ? <HeroBanner asset={hero} /> : null}
 
       <header className="dagang-head">
         <div className="dagang-head-copy">

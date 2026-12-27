@@ -40,7 +40,7 @@ function Node({
     <g className="dagang-node">
       <circle className="dagang-node-hit" cx={x} cy={y} r={5.2} onClick={() => onSelect(id)} />
       {selected ? <circle className="dagang-node-sel" cx={x} cy={y} r={3.4} /> : null}
-      <circle className={current ? 'dagang-node-dot dagang-node-now' : 'dagang-node-dot'} cx={x} cy={y} r={1.5} onClick={() => onSelect(id)} />
+      <circle className={current ? 'dagang-node-dot dagang-node-now' : 'dagang-node-dot'} cx={x} cy={y} r={1.5} />
       <text
         className={selected ? 'dagang-node-label dagang-node-label-sel' : 'dagang-node-label'}
         x={x}
