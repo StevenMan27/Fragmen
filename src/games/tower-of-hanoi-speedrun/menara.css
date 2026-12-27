@@ -1,0 +1,205 @@
+/* Menara - Tower of Hanoi di bawah .menara-root. Tiga tiang di atas kertas, cakram berwarna dengan angka ukuran. */
+
+.menara-root {
+  --menara-cat: var(--cat, var(--accent));
+  --menara-disc-h: 20px;
+  --menara-rod-w: 8px;
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: var(--space-3) 0 var(--space-8);
+  color: var(--ink-1);
+  touch-action: manipulation;
+  user-select: none;
+  overflow-x: clip;
+}
+.menara-root * { min-width: 0; }
+.menara-root button { touch-action: manipulation; font-family: inherit; }
+.menara-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kepala */
+.menara-head { display: grid; gap: var(--space-1); max-width: 62ch; }
+.menara-kicker { font: 700 var(--text-2xs) / 1.4 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--menara-cat); }
+.menara-title { font: 600 clamp(22px, 4.6vw, 30px) / var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-tight); color: var(--ink-1); }
+.menara-lede { font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+
+/* Susunan */
+.menara-layout { display: grid; gap: var(--space-4); align-items: start; }
+.menara-main { display: grid; gap: var(--space-3); width: 100%; }
+.menara-side { display: grid; gap: var(--space-3); align-content: start; }
+
+.menara-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.menara-status { flex: 1 1 180px; font: 600 var(--text-sm) / 1.4 var(--font-ui); color: var(--ink-2); }
+.menara-meta-actions { display: flex; align-items: center; gap: var(--space-2); }
+.menara-btn { padding: 0 var(--space-3); white-space: nowrap; }
+.menara-btn svg, .menara-icon-btn svg { flex: none; }
+.menara-icon-btn { flex: none; width: 44px; padding: 0; }
+.menara-paused { padding: var(--space-2) var(--space-3); border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-2); font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.menara-prompt { min-height: 1.5em; font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+
+/* Papan: tiga tiang sejajar, tiap tiang adalah satu tombol besar */
+.menara-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  padding: clamp(8px, 2vw, 14px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+  box-shadow: var(--shadow-lift);
+}
+.menara-tower {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  min-height: 260px;
+  padding: 10px 6px 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.menara-tower:hover:not(:disabled) { background: color-mix(in srgb, var(--paper-4) 45%, transparent); }
+.menara-tower:disabled { cursor: default; opacity: 0.86; }
+.menara-tower[data-selected='true'] { background: color-mix(in srgb, var(--accent) 12%, var(--paper-3)); outline: 2px solid var(--accent); outline-offset: -2px; }
+.menara-tower[data-cursor='true'][data-selected='false'] { outline: 2px dashed var(--ink-3); outline-offset: -2px; }
+.menara-tower[data-shake='true'] { animation: menara-shake 0.32s var(--ease-out); }
+
+.menara-rod {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 1;
+  width: var(--menara-rod-w);
+  height: calc(100% - 20px);
+  margin-left: calc(var(--menara-rod-w) / -2);
+  border-radius: 9999px;
+  background: var(--line-3);
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+.menara-tower[data-selected='true'] .menara-rod { background: var(--accent); }
+.menara-base {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  z-index: 3;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--ink-2);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+.menara-board[data-solved='true'] .menara-base { background: var(--ok); }
+
+.menara-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: 14px;
+  pointer-events: none;
+}
+.menara-disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--disc-size);
+  max-width: 100%;
+  height: var(--menara-disc-h);
+  border: 1px solid color-mix(in srgb, var(--ink-1) 28%, transparent);
+  border-radius: 9999px;
+  background: var(--disc-bg);
+  color: var(--disc-ink);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink-1) 22%, transparent);
+}
+.menara-disc-num { font: 700 11px / 1 var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Hasil di dalam kolom utama */
+.menara-main .game-over { padding: var(--space-2) 0 0; }
+
+/* Samping */
+.menara-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.menara-stat { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-0); }
+.menara-stat:first-child { grid-column: 1 / -1; }
+.menara-stat-label { font: 600 var(--text-2xs) / 1.3 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); }
+.menara-stat-value { font: 600 var(--text-md) / 1.15 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+
+.menara-keys { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.menara-keys-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.menara-keys-list { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.menara-key-item { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.menara-kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); box-shadow: 0 1.5px 0 var(--line-3); background: var(--paper-1); font: 600 var(--text-2xs) / 1.4 var(--font-mono); color: var(--ink-2); text-align: center; white-space: nowrap; }
+
+.menara-figure-card { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.menara-figure { display: grid; gap: 6px; margin: 0; }
+.menara-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.menara-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
+.menara-credit a { color: inherit; }
+.menara-guide-open { justify-self: start; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); }
+
+/* Panduan dan konfirmasi */
+.menara-guide { display: grid; gap: var(--space-3); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.menara-guide-lead { font-size: var(--text-md); color: var(--ink-1); }
+.menara-guide-rules { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: decimal; }
+.menara-guide-rules strong { color: var(--ink-1); }
+.menara-guide-palette { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.menara-guide-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 4px; border: 1px solid var(--line-1); border-radius: 9999px; background: var(--paper-1); font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-2); white-space: nowrap; }
+.menara-guide-swatch { flex: none; width: 14px; height: 14px; border: 1px solid color-mix(in srgb, var(--ink-1) 28%, transparent); border-radius: 9999px; }
+.menara-guide-keys { display: grid; gap: 4px 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); font: 400 var(--text-xs) / 1.8 var(--font-ui); color: var(--ink-2); }
+.menara-guide-keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.menara-guide-note { padding: var(--space-2) var(--space-3); border-left: 3px solid var(--menara-cat); border-radius: var(--radius-sm); background: var(--paper-2); font-size: var(--text-xs); color: var(--ink-2); }
+.menara-guide-foot { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.menara-guide-start { justify-self: start; }
+.menara-confirm { display: grid; gap: var(--space-4); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.menara-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+
+/* Gerak */
+@keyframes menara-shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Lebar */
+@media (max-width: 420px) {
+  .menara-root { --menara-disc-h: 17px; }
+  .menara-tower { min-height: 220px; padding: 8px 4px 0; }
+  .menara-disc-num { font-size: 10px; }
+}
+@media (max-width: 340px) {
+  .menara-stats { grid-template-columns: minmax(0, 1fr); }
+  .menara-btn { padding: 0 var(--space-2); font-size: var(--text-xs); }
+}
+@media (min-width: 900px) {
+  .menara-root { gap: var(--space-5); padding-top: var(--space-4); }
+  .menara-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: var(--space-5); }
+  .menara-main { max-width: 620px; justify-self: center; }
+}
+@media (max-width: 899px) {
+  .menara-main, .menara-side { width: min(100%, 620px); margin-inline: auto; }
+}
+
+/* Gerak dikurangi: semua animasi dan transisi mati, papan tetap langsung terbaca */
+@media (prefers-reduced-motion: reduce) {
+  .menara-root *, .menara-root *::before, .menara-root *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion='1'] .menara-root *,
+html[data-reduced-motion='1'] .menara-root *::before,
+html[data-reduced-motion='1'] .menara-root *::after,
+.menara-root[data-calm='true'] *,
+.menara-root[data-calm='true'] *::before,
+.menara-root[data-calm='true'] *::after { animation: none !important; transition: none !important; }
