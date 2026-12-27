@@ -117,9 +117,10 @@ export function GuideBody({ onClose }: { onClose: () => void }) {
 interface ConfirmProps {
   onCancel: () => void;
   onConfirm: () => void;
+  confirmLabel: string;
 }
 
-export function ConfirmBody({ onCancel, onConfirm }: ConfirmProps) {
+export function ConfirmBody({ onCancel, onConfirm, confirmLabel }: ConfirmProps) {
   return (
     <div className="pola-confirm">
       <p>
@@ -127,7 +128,7 @@ export function ConfirmBody({ onCancel, onConfirm }: ConfirmProps) {
       </p>
       <div className="pola-confirm-actions">
         <Button variant="secondary" onClick={onCancel}>Batal</Button>
-        <Button variant="primary" onClick={onConfirm}>Pola baru</Button>
+        <Button variant="primary" onClick={onConfirm}>{confirmLabel}</Button>
       </div>
     </div>
   );

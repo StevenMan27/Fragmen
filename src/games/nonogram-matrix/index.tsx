@@ -51,6 +51,9 @@ export default function NonogramMatrix() {
   ];
   const pendingTitle =
     game.pending?.kind === 'size' ? 'Ganti ukuran papan?' : game.pending?.kind === 'puzzle' ? 'Ganti pola?' : 'Mulai pola baru?';
+  // Label tombol konfirmasi mengikuti aksi yang diminta agar tidak menyesatkan.
+  const confirmLabel =
+    game.pending?.kind === 'size' ? 'Ganti ukuran' : game.pending?.kind === 'puzzle' ? 'Ganti pola' : 'Pola baru';
 
   return (
     <div
@@ -235,7 +238,7 @@ export default function NonogramMatrix() {
       </Modal>
 
       <Modal open={game.pending !== null} title={pendingTitle} onClose={game.cancelPending}>
-        <ConfirmBody onCancel={game.cancelPending} onConfirm={game.confirmPending} />
+        <ConfirmBody onCancel={game.cancelPending} onConfirm={game.confirmPending} confirmLabel={confirmLabel} />
       </Modal>
     </div>
   );
