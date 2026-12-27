@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 berjalan: `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid` selesai; `brick-breaker-overdrive` dan `kingdom-chronicles-rpg` sedang ditulis.
-- **Total game target:** 11/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`).
-- **File terakhir di-push:** `fix(campur): tata letak grid dua kolom dan tes e2e regresi semua game`.
-- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 38/38, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus, CI GitHub Pages hijau.
-- **Tugas persis berikutnya:** selesaikan `dark-patterns-museum` lalu batch 2 (8 game), satu game satu subagent, satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 berjalan: `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive` selesai; `lofi-beat-sequencer` dan `printing-money` sedang ditulis.
+- **Total game target:** 13/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`).
+- **File terakhir di-push:** `feat(brick-breaker-overdrive): rewrite Pecah v2`.
+- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 56/56, npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `9ef66ae`.
+- **Tugas persis berikutnya:** selesaikan Batch 2 (`printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`), satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -40,7 +40,7 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (7/71)
+### Fase 2-5, Game (13/71)
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
@@ -48,13 +48,13 @@ Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B
   - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
   - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah), `dark-patterns-museum` (Museum Gelap)
 - **Batch 2:**
-  - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan)
-  - [ ] `brick-breaker-overdrive` (Pecah), `kingdom-chronicles-rpg` (Kerajaan), `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`
+  - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan), `kingdom-chronicles-rpg` (Kerajaan), `brick-breaker-overdrive` (Pecah)
+  - [ ] `printing-money` (Cetak Uang), `lofi-beat-sequencer` (Irama), `asteroid-impact-lab` (Hantaman)
 
 ### Tooling & tes
 
 - [x] `scripts/wire-game.mjs`, `scripts/commit-game.mjs` (gate penuh: tsc seluruh repo, slop, kelas CSS, build, unit; menolak tree kotor)
-- [x] `tests/e2e/games.spec.ts`: satu tes otomatis per game siap x desktop/mobile (error konsol, ukuran, overflow, kontrol minimal 24px) + regresi tata letak campur
+- [x] `tests/e2e/games.spec.ts`: satu tes otomatis per game siap x desktop/mobile (error konsol, ukuran, overflow, kontrol minimal 24px) + regresi tata letak campur + rasio piksel kanvas untuk game ber-kanvas utama
 - [x] `scripts/check-classes.mjs`: setiap kelas lokal di TSX game wajib punya selector CSS (cegah tombol tanpa gaya seperti kasus museum)
 
 ### Gate akhir per tahap
