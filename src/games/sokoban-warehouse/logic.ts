@@ -112,10 +112,15 @@ function gridShape(value: unknown): Grid | null {
   const out: Grid = [];
   let width = -1;
   for (const row of value) {
-    if (typeof row !== 'string' || !TILE_PATTERN.test(row) || row.length < 3) return null;
+    if (!Array.isArray(row) || row.length < 3) return null;
     if (width < 0) width = row.length;
     if (row.length !== width) return null;
-    out.push([...row]);
+    const cells: string[] = [];
+    for (const ch of row) {
+      if (typeof ch !== 'string' || ch.length !== 1 || !TILE_PATTERN.test(ch)) return null;
+      cells.push(ch);
+    }
+    out.push(cells);
   }
   let players = 0;
   let targets = 0;
