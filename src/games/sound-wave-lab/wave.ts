@@ -88,6 +88,7 @@ const HARMONICS: Readonly<Record<WaveKind, (n: number) => number>> = {
 // Spektrum harmonik dari jumlah kedua gelombang, dinormalkan 0 sampai 1 per bin.
 export function spectrumBars(kind: WaveKind, freq: number, amp: number): number[] {
   const bars: number[] = new Array<number>(SPECTRUM_BINS).fill(0);
+  if (!Number.isFinite(freq) || freq <= 0 || !Number.isFinite(amp) || amp <= 0) return bars;
   const weightOf = HARMONICS[kind];
   const binOf = (hz: number) => Math.min(SPECTRUM_BINS - 1, Math.floor((hz / SPECTRUM_MAX_HZ) * SPECTRUM_BINS));
   const raise = (hz: number, level: number) => {
@@ -95,7 +96,7 @@ export function spectrumBars(kind: WaveKind, freq: number, amp: number): number[
     const index = binOf(hz);
     bars[index] = Math.max(bars[index] ?? 0, level);
   };
-  const top = Math.max(1, Math.ceil(SPECTRUM_MAX_HZ / (freq * SECOND_RATIO)));
+  const top = Math.min(256, Math.max(1, Math.ceil(SPECTRUM_MAX_HZ / (freq * SECOND_RATIO))));
   for (let n = 1; n <= top; n += 1) {
     const weight = weightOf(n);
     if (weight <= 0) continue;
