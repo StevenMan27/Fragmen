@@ -5,7 +5,7 @@
 - **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 6 dari 10 selesai (`earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`); `game-of-life-studio` sedang ditulis, lalu 3 lainnya.
 - **Total game target:** 22/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`, `earth-speed`, `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`).
 - **File terakhir di-push:** `test(galactic-merchant-odyssey): unit test ekonomi harga, dagang, rute, perompak, peningkatan, menang, bangkrut, simpanan`.
-- **Status gate:** tsc 0 error, build lulus, unit 31/31, e2e 78/78 (ditambah 2 tes Kapal Dagang), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `1034832`.
+- **Status gate:** tsc 0 error, build lulus, unit 31/31, e2e 80/80 (22 game ter-wire x desktop/mobile + smoke + regresi + kanvas), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `1034832`.
 - **Tugas persis berikutnya:** selesaikan 4 game Batch 3 lainnya (`game-of-life-studio` sedang ditulis, lalu `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`), satu game satu commit.
 
 ### Fase 0, Fondasi
