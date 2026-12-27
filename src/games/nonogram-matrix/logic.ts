@@ -217,7 +217,7 @@ export function freshGame(puzzle: Puzzle, solvedIds: readonly string[] = []): Ga
     puzzleId: puzzle.id,
     cells: emptyCells(puzzle.size),
     elapsedMs: 0,
-    solvedIds: solvedIds.filter((id) => puzzleById(id) !== undefined),
+    solvedIds: [...new Set(solvedIds.filter((id) => puzzleById(id) !== undefined))],
   };
 }
 
