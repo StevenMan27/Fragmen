@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2 hampir tuntas: 7 dari 8 selesai (`space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`); `asteroid-impact-lab` sedang ditulis.
-- **Total game target:** 15/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`).
-- **File terakhir di-push:** `feat(lofi-beat-sequencer): rewrite Irama v2`.
-- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 56/56, npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `5eb169f`.
-- **Tugas persis berikutnya:** selesaikan `asteroid-impact-lab` (Batch 2), lalu Batch 3 (10 game), satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3 baru mulai: `earth-speed` sedang ditulis; 9 game lainnya menunggu.
+- **Total game target:** 16/71 selesai dan ter-commit (`size-of-space`, `the-deep-sea`, `kinetic-sand-sandbox`, `campur`, `kata-lima-huruf`, `rhythm-pulse-tapper`, `pixel-valley-sim`, `dark-patterns-museum`, `space-elevator`, `boids-flock-simulator`, `sudoku-smart-grid`, `kingdom-chronicles-rpg`, `brick-breaker-overdrive`, `printing-money`, `lofi-beat-sequencer`, `asteroid-impact-lab`).
+- **File terakhir di-push:** `feat(asteroid-impact-lab): rewrite Hantaman v2`.
+- **Status gate:** tsc 0 error, build lulus, unit 12/12, e2e 68/68, npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `5eb169f`.
+- **Tugas persis berikutnya:** selesaikan `earth-speed`, lalu 9 game Batch 3 lainnya, satu game satu commit.
 
 ### Fase 0, Fondasi
 
@@ -40,16 +40,17 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (15/71)
+### Fase 2-5, Game (16/71)
 
 Batch mengikuti `plan/games/_INDEX.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
 - **Batch 1 (flagship):** semua selesai
   - [x] `size-of-space` (Skala), `the-deep-sea` (Kedalaman), `kinetic-sand-sandbox` (Pasir), `campur` (Campur)
   - [x] `kata-lima-huruf` (Kata), `rhythm-pulse-tapper` (Denyut), `pixel-valley-sim` (Lembah), `dark-patterns-museum` (Museum Gelap)
-- **Batch 2:**
-  - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan), `kingdom-chronicles-rpg` (Kerajaan), `brick-breaker-overdrive` (Pecah), `printing-money` (Cetak Uang), `lofi-beat-sequencer` (Irama)
-  - [ ] `asteroid-impact-lab` (Hantaman)
+- **Batch 2:** semua selesai
+  - [x] `space-elevator` (Lift ke Langit), `boids-flock-simulator` (Kawanan), `sudoku-smart-grid` (Sembilan), `kingdom-chronicles-rpg` (Kerajaan), `brick-breaker-overdrive` (Pecah), `printing-money` (Cetak Uang), `lofi-beat-sequencer` (Irama), `asteroid-impact-lab` (Hantaman)
+- **Batch 3:**
+  - [ ] `earth-speed` (Seberapa Cepat Kita) sedang ditulis; `universe-forecast`, `paper-fold-to-moon`, `zero-g-lander`, `gravity-slingshot`, `galactic-merchant-odyssey`, `game-of-life-studio`, `double-pendulum-chaos`, `sound-wave-lab`, `mastermind-codebreaker`
 
 ### Tooling & tes
 
