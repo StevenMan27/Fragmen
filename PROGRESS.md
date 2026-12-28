@@ -2,10 +2,10 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 9 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`). Batch 5: 1 dari 12 (`millisecond-reflex`).
-- **Total game target:** 37/71 selesai dan ter-commit (Batch 1-4 = 36 game, ditambah 1 game Batch 5). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
-- **File terakhir di-push:** `test(millisecond-reflex): unit test fase reaksi, riwayat, jeda acak, dan parseSave` (`2f44882`).
-- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (17 file, 164 tes), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, Playwright e2e 104 tes lulus (sebelum Ranah), CI GitHub Pages hijau sampai `c052388`.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 9 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`). Batch 5: 2 dari 12 (`millisecond-reflex`, `chimp-memory-grid`).
+- **Total game target:** 38/71 selesai dan ter-commit (Batch 1-4 = 36 game, ditambah 2 game Batch 5). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
+- **File terakhir di-push:** `test(chimp-memory-grid): unit test posisi angka, level naik, menang total, dan parseSave` (`605ff46`).
+- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (19 file, 183 tes), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, Playwright e2e 104 tes lulus (sebelum Ranah), CI GitHub Pages hijau sampai `c052388`.
 - **Tugas persis berikutnya:** lanjut Batch 5 (`aim-trainer-micro`, `millisecond-reflex`, `peripheral-vision-radar`, `chimp-memory-grid`, `blind-ten-seconds`, `micro-drift-circuit`, `draw-a-perfect-circle`, `sequence-echo`, `stroop-color-clash`, `speed-typing-terminal`, dst.), satu game satu commit. `millisecond-reflex` sudah ditulis subagent dan belum di-wire.
 
 ### Fase 0, Fondasi
