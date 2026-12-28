@@ -118,7 +118,7 @@
 .lingkar-figure { display: grid; gap: 6px; margin: 0; }
 .lingkar-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
 .lingkar-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
-.lingkar-credit a { color: inherit; }
+.lingkar-credit a { display: inline-block; min-height: 24px; color: inherit; }
 .lingkar-guide-open { justify-self: start; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); }
 
 /* Panduan */
