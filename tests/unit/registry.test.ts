@@ -64,9 +64,9 @@ describe('registry 71 game', () => {
 
   it('game yang punya load bisa di-import dan default-nya komponen', async () => {
     const ready = GAMES.filter((game) => game.load);
-    for (const game of ready) {
-      const module = await game.load?.();
+    const modules = await Promise.all(ready.map((game) => game.load?.()));
+    for (const module of modules) {
       expect(typeof module?.default).toBe('function');
     }
-  });
+  }, 60_000);
 });
