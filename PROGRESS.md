@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 9 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`). Batch 5: 4 dari 12 (`millisecond-reflex`, `chimp-memory-grid`, `aim-trainer-micro`, `sequence-echo`).
-- **Total game target:** 40/71 selesai dan ter-commit (Batch 1-4 = 36 game, ditambah 4 game Batch 5). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
-- **File terakhir di-push:** `test(sequence-echo): unit test pola, ronde, rekor, validasi simpan, dan restore` (`1bc4f04`).
-- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (21 file, 211 tes), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, Playwright e2e 104 tes lulus (sebelum Ranah), CI GitHub Pages hijau sampai `c052388`.
-- **Tugas persis berikutnya:** lanjut Batch 5 (`peripheral-vision-radar`, `blind-ten-seconds`, `micro-drift-circuit`, `draw-a-perfect-circle`, `stroop-color-clash`, `speed-typing-terminal`, `mental-math-blitz`, `the-password-game`), satu game satu commit. `millisecond-reflex`, `chimp-memory-grid`, `aim-trainer-micro`, dan `sequence-echo` sudah ter-commit; sisa 8 game Batch 5 belum ditulis.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 9 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`). Batch 5: 6 dari 12 (`millisecond-reflex`, `chimp-memory-grid`, `aim-trainer-micro`, `sequence-echo`, `peripheral-vision-radar`, `blind-ten-seconds`).
+- **Total game target:** 42/71 selesai dan ter-commit (Batch 1-4 = 36 game, ditambah 6 game Batch 5). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
+- **File terakhir di-push:** `test(blind-ten-seconds): unit test hitungan, selisih, rekor, validasi simpan, dan restore` (`19e4f42`).
+- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (23 file, 225 tes), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih (2035 kelas lokal di 41 folder game), check:csp sinkron (12 direktif), check:contrast lulus (28 pasangan), Playwright e2e 104 tes lulus (sebelum Ranah), CI GitHub Pages hijau sampai `c052388`.
+- **Tugas persis berikutnya:** lanjut Batch 5 (`micro-drift-circuit`, `draw-a-perfect-circle`, `stroop-color-clash`, `speed-typing-terminal`, `mental-math-blitz`, `the-password-game`), satu game satu commit. `millisecond-reflex`, `chimp-memory-grid`, `aim-trainer-micro`, `sequence-echo`, `peripheral-vision-radar`, dan `blind-ten-seconds` sudah ter-commit; sisa 6 game Batch 5 belum ditulis.
 
 ### Fase 0, Fondasi
 
