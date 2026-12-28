@@ -1,0 +1,254 @@
+/* Drift: panggung kanvas penuh di bawah bilah atas shell; HUD, alat, dermaga sirkuit, overlay jeda dan hasil, serta modal. */
+
+.drift-root {
+  --drift-ink: #f5f1ea;
+  --drift-mute: #c9c2b5;
+  --drift-line: rgb(250 247 242 / 0.2);
+  --drift-panel: rgb(11 10 9 / 0.72);
+  --drift-night: #0b0a09;
+  --drift-night-2: #17140f;
+  --drift-accent: #fdba74;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--drift-ink);
+  background: var(--drift-night);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.drift-root * { min-width: 0; }
+.drift-root button { font-family: inherit; }
+.drift-root :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+.drift-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.drift-root[data-phase='idle'] .drift-canvas,
+.drift-root[data-phase='playing'][data-paused='true'] .drift-canvas { cursor: default; }
+
+/* HUD dan alat */
+.drift-top {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.drift-hud {
+  display: grid;
+  gap: 2px;
+  min-width: 168px;
+  padding: 10px 14px;
+  border: 1px solid var(--drift-line);
+  border-radius: var(--radius-md);
+  background: var(--drift-panel);
+  backdrop-filter: blur(var(--blur));
+}
+.drift-kicker { font: 700 var(--text-2xs) / 1.3 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--drift-accent); }
+.drift-time { font: 600 clamp(26px, 5vw, 38px) / 1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-tight); color: #ffffff; }
+.drift-stats { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; }
+.drift-stat { display: grid; gap: 0; }
+.drift-stat dt { font: 700 var(--text-2xs) / 1.3 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--drift-mute); }
+.drift-stat dd { margin: 0; font: 600 var(--text-sm) / 1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: #ffffff; white-space: nowrap; }
+.drift-tools { display: flex; gap: 6px; pointer-events: auto; }
+.drift-tool.btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--drift-line);
+  border-radius: var(--radius-md);
+  background: var(--drift-panel);
+  color: var(--drift-ink);
+  backdrop-filter: blur(var(--blur));
+}
+.drift-tool.btn:hover:not(:disabled) { border-color: var(--drift-accent); background: rgb(11 10 9 / 0.9); }
+.drift-tool svg { flex: none; }
+
+/* Dermaga bawah: pilih sirkuit dan tombol mulai */
+.drift-dock {
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.drift-tracks {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--drift-line);
+  border-radius: var(--radius-md);
+  background: var(--drift-panel);
+  backdrop-filter: blur(var(--blur));
+  pointer-events: auto;
+}
+.drift-track {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: 600 var(--text-xs) / 1.2 var(--font-ui);
+  color: var(--drift-ink);
+  cursor: pointer;
+  touch-action: none;
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.drift-track:hover:not(:disabled) { background: rgb(250 247 242 / 0.12); }
+.drift-track[aria-pressed='true'] { border-color: var(--drift-accent); background: var(--drift-accent); color: #1c1917; }
+.drift-track:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.drift-dock-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); margin-left: auto; pointer-events: auto; }
+.drift-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--drift-line);
+  border-radius: 9999px;
+  background: var(--drift-panel);
+  font: 500 var(--text-2xs) / 1.4 var(--font-ui);
+  color: var(--drift-mute);
+}
+.drift-kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 5px;
+  border: 1px solid var(--drift-line);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.06);
+  font: 600 var(--text-2xs) / 1.4 var(--font-mono);
+  color: var(--drift-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+.drift-start.btn { min-height: 44px; padding: 0 var(--space-4); white-space: nowrap; }
+.drift-start svg { flex: none; }
+.drift-dock .btn-primary { border-color: #9a3412; background: #9a3412; color: #ffffff; }
+.drift-dock .btn-primary:hover:not(:disabled) { border-color: #7c2d12; background: #7c2d12; }
+.drift-dock .btn-secondary { border-color: var(--drift-line); background: var(--drift-panel); color: var(--drift-ink); }
+.drift-dock .btn-secondary:hover:not(:disabled) { border-color: var(--drift-accent); background: rgb(11 10 9 / 0.9); }
+.drift-dock .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.drift-idle-tip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: min(420px, calc(100% - 32px));
+  padding: 10px 14px;
+  border: 1px solid var(--drift-line);
+  border-radius: var(--radius-md);
+  background: var(--drift-panel);
+  backdrop-filter: blur(var(--blur));
+  font: 500 var(--text-xs) / 1.55 var(--font-ui);
+  color: var(--drift-ink);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.drift-idle-tip strong { color: var(--drift-accent); font-weight: 700; }
+
+/* Overlay jeda dan hasil */
+.drift-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background: rgb(11 10 9 / 0.72);
+}
+.drift-overlay-result { background: rgb(11 10 9 / 0.55); }
+.drift-panel {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 400px);
+  padding: var(--space-5);
+  border: 1px solid var(--drift-line);
+  border-radius: var(--radius-lg);
+  background: var(--drift-night-2);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+  color: var(--drift-ink);
+  animation: drift-rise 200ms var(--ease-out) both;
+}
+.drift-panel-title { font: 600 var(--text-xl) / var(--leading-snug) var(--font-display); color: #ffffff; }
+.drift-panel-text { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--drift-mute); }
+.drift-panel-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.drift-btn-primary.btn { border-color: #9a3412; background: #9a3412; color: #ffffff; }
+.drift-btn-primary.btn:hover:not(:disabled) { border-color: #7c2d12; background: #7c2d12; }
+.drift-btn-secondary.btn { border-color: rgb(250 247 242 / 0.32); background: transparent; color: var(--drift-ink); }
+.drift-btn-secondary.btn:hover:not(:disabled) { border-color: var(--drift-accent); background: rgb(250 247 242 / 0.08); }
+.drift-overlay .game-over-card { border-color: var(--drift-line); background: var(--drift-night-2); color: var(--drift-ink); }
+.drift-overlay .game-over-title, .drift-overlay .game-over-score { color: #ffffff; }
+.drift-overlay .game-over-best { color: var(--drift-accent); }
+.drift-overlay .game-over-msg { color: var(--drift-mute); }
+.drift-overlay .btn-primary { border-color: #9a3412; background: #9a3412; color: #ffffff; }
+.drift-overlay .btn-primary:hover:not(:disabled) { border-color: #7c2d12; background: #7c2d12; }
+
+/* Panduan, konfirmasi, dan sampul di modal */
+.drift-guide { display: grid; gap: var(--space-3); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.drift-guide-lead { font-size: var(--text-md); color: var(--ink-1); }
+.drift-guide-rules { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: decimal; }
+.drift-guide-rules strong { color: var(--ink-1); }
+.drift-guide-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 12px; font: 400 var(--text-xs) / 1.8 var(--font-ui); color: var(--ink-2); }
+.drift-guide-keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.drift-guide .drift-kbd { border-color: var(--line-2); background: var(--paper-1); color: var(--ink-2); }
+.drift-guide-foot { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.drift-guide-start { justify-self: start; }
+.drift-confirm { display: grid; gap: var(--space-4); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.drift-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.drift-figure { display: grid; gap: 6px; margin: 0; }
+.drift-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.drift-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
+.drift-credit a { display: inline-flex; align-items: center; min-height: 28px; color: inherit; }
+
+@keyframes drift-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lebar */
+@media (min-width: 760px) {
+  .drift-top { top: var(--space-4); left: var(--space-4); right: var(--space-4); }
+  .drift-dock { left: var(--space-4); right: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 640px) {
+  .drift-hint { display: none; }
+  .drift-hud { min-width: 148px; padding: 8px 12px; }
+  .drift-track { min-width: 40px; padding: 0 var(--space-2); }
+  .drift-dock { gap: var(--space-1); }
+}
+@media (max-width: 360px) {
+  .drift-hud { min-width: 132px; padding: 6px 10px; }
+  .drift-track { min-width: 36px; min-height: 36px; padding: 0 var(--space-1); font-size: var(--text-2xs); }
+  .drift-start.btn { padding: 0 var(--space-3); font-size: var(--text-xs); }
+}
+
+/* Gerak dikurangi: semua animasi dan transisi mati, termasuk panel. */
+@media (prefers-reduced-motion: reduce) {
+  .drift-root *, .drift-root *::before, .drift-root *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion='1'] .drift-root *,
+html[data-reduced-motion='1'] .drift-root *::before,
+html[data-reduced-motion='1'] .drift-root *::after,
+.drift-root[data-calm='true'] *,
+.drift-root[data-calm='true'] *::before,
+.drift-root[data-calm='true'] *::after { animation: none !important; transition: none !important; }
