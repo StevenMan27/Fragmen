@@ -1,0 +1,232 @@
+/* Pinggir - penglihatan tepi: kertas cream, titik fokus di tengah, satu titik aksen di pinggir layar. */
+
+.pinggir-root {
+  --pinggir-cat: var(--cat, var(--accent));
+  --pinggir-field: #f5f1ea;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3) var(--space-8);
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink-1);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pinggir-root * { min-width: 0; }
+.pinggir-root button { touch-action: none; font-family: inherit; }
+.pinggir-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kepala */
+.pinggir-head { display: grid; gap: var(--space-1); max-width: 62ch; }
+.pinggir-kicker { font: 700 var(--text-2xs) / 1.4 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--pinggir-cat); }
+.pinggir-title { font: 600 clamp(22px, 4.6vw, 30px) / var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-tight); color: var(--ink-1); }
+.pinggir-lede { font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+
+/* Susunan */
+.pinggir-layout { display: grid; gap: var(--space-4); align-items: start; }
+.pinggir-main { display: grid; gap: var(--space-3); width: 100%; }
+.pinggir-side { display: grid; gap: var(--space-3); align-content: start; }
+
+.pinggir-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.pinggir-status { flex: 1 1 200px; font: 600 var(--text-sm) / 1.4 var(--font-ui); color: var(--ink-2); }
+.pinggir-meta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.pinggir-btn { padding: 0 var(--space-3); white-space: nowrap; }
+.pinggir-btn svg, .pinggir-icon-btn svg, .pinggir-start svg, .pinggir-pill svg { flex: none; }
+.pinggir-icon-btn { flex: none; width: 44px; padding: 0; }
+
+/* Bilah fase */
+.pinggir-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 44px; }
+.pinggir-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: 9999px;
+  background: var(--paper-0);
+  font: 600 var(--text-xs) / 1.4 var(--font-ui);
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-2);
+}
+.pinggir-pill[data-phase='playing'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.pinggir-pill[data-phase='done'] { border-color: var(--line-3); background: var(--paper-2); color: var(--ink-1); }
+.pinggir-start { padding: 0 var(--space-4); }
+.pinggir-progress { font: 600 var(--text-sm) / 1.4 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* Bidang pandangan */
+.pinggir-field {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 46dvh, 520px);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--pinggir-field);
+  box-shadow: var(--shadow-lift);
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pinggir-field[data-paused='true'] { cursor: default; }
+.pinggir-field[data-phase='idle'] { cursor: default; }
+.pinggir-focus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink-1);
+  border-radius: 9999px;
+  background: var(--ink-1);
+  box-shadow: 0 0 0 6px var(--paper-0);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pinggir-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line-3);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.pinggir-field[data-phase='playing'] .pinggir-ring { border-color: var(--accent); }
+
+.pinggir-field-tip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(320px, calc(100% - 32px));
+  margin-top: 64px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--paper-0);
+  font: 500 var(--text-xs) / 1.5 var(--font-ui);
+  color: var(--ink-2);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.pinggir-field-paused {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(340px, calc(100% - 32px));
+  padding: var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--paper-0);
+  box-shadow: var(--shadow-float);
+  font: 600 var(--text-sm) / 1.5 var(--font-ui);
+  color: var(--ink-1);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.pinggir-target {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--paper-0);
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  animation: pinggir-in var(--dur-2) var(--ease-out);
+}
+.pinggir-target:hover { box-shadow: 0 0 0 8px var(--accent-soft); }
+.pinggir-target:focus-visible { outline: 2px solid var(--ink-1); outline-offset: 4px; }
+.pinggir-target-core { width: 14px; height: 14px; border-radius: 9999px; background: var(--paper-0); }
+
+.pinggir-hint { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+
+/* Samping */
+.pinggir-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pinggir-stat { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-0); }
+.pinggir-stat-label { font: 600 var(--text-2xs) / 1.3 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); }
+.pinggir-stat-value { font: 600 var(--text-md) / 1.15 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+
+.pinggir-keys { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pinggir-keys-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.pinggir-keys-list { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
+.pinggir-key-item { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.pinggir-kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); box-shadow: 0 1.5px 0 var(--line-3); background: var(--paper-1); font: 600 var(--text-2xs) / 1.4 var(--font-mono); color: var(--ink-2); text-align: center; white-space: nowrap; }
+
+.pinggir-figure-card { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.pinggir-figure { display: grid; gap: 6px; margin: 0; }
+.pinggir-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.pinggir-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
+.pinggir-credit a { color: inherit; }
+.pinggir-guide-open { justify-self: start; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); }
+
+/* Panduan */
+.pinggir-guide { display: grid; gap: var(--space-3); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.pinggir-guide-lead { font-size: var(--text-md); color: var(--ink-1); }
+.pinggir-guide-rules { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); list-style: decimal; }
+.pinggir-guide-rules strong { color: var(--ink-1); }
+.pinggir-guide-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font: 400 var(--text-xs) / 1.8 var(--font-ui); color: var(--ink-2); }
+.pinggir-guide-keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pinggir-guide-foot { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.pinggir-guide-start { justify-self: start; }
+
+/* Konfirmasi reset */
+.pinggir-confirm { display: grid; gap: var(--space-4); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.pinggir-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+
+/* Gerak */
+@keyframes pinggir-in {
+  0% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.7); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Lebar */
+@media (min-width: 900px) {
+  .pinggir-root { gap: var(--space-5); padding-top: var(--space-4); }
+  .pinggir-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); gap: var(--space-5); }
+}
+@media (max-width: 899px) {
+  .pinggir-main, .pinggir-side { width: min(100%, 560px); margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  .pinggir-root { padding-top: var(--space-2); }
+  .pinggir-btn { padding: 0 var(--space-2); }
+  .pinggir-start { padding: 0 var(--space-3); }
+  .pinggir-stat { padding: var(--space-2); }
+  .pinggir-field { height: clamp(280px, 44dvh, 420px); }
+}
+@media (max-width: 360px) {
+  .pinggir-btn { font-size: var(--text-xs); }
+  .pinggir-stat-label { letter-spacing: normal; }
+}
+
+/* Gerak dikurangi: tanpa animasi dan transisi, titik tetap muncul dan bisa diklik */
+@media (prefers-reduced-motion: reduce) {
+  .pinggir-root *, .pinggir-root *::before, .pinggir-root *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion='1'] .pinggir-root *,
+html[data-reduced-motion='1'] .pinggir-root *::before,
+html[data-reduced-motion='1'] .pinggir-root *::after,
+.pinggir-root[data-calm='true'] *,
+.pinggir-root[data-calm='true'] *::before,
+.pinggir-root[data-calm='true'] *::after,
+.pinggir-field[data-calm='true'] *,
+.pinggir-field[data-calm='true'] *::before,
+.pinggir-field[data-calm='true'] *::after { animation: none !important; transition: none !important; }
