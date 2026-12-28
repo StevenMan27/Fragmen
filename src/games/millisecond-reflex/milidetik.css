@@ -1,0 +1,161 @@
+/* Milidetik - tes waktu reaksi di bawah .milidetik-root. Panggung berganti warna solid per fase, teks selalu kontras. */
+
+.milidetik-root {
+  --milidetik-cat: var(--cat, var(--accent));
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 1080px);
+  margin: 0 auto;
+  padding: var(--space-3) 0 var(--space-8);
+  color: var(--ink-1);
+  touch-action: manipulation;
+  user-select: none;
+  overflow-x: clip;
+}
+.milidetik-root * { min-width: 0; }
+.milidetik-root button { touch-action: manipulation; font-family: inherit; }
+.milidetik-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Kepala */
+.milidetik-head { display: grid; gap: var(--space-1); max-width: 62ch; }
+.milidetik-kicker { font: 700 var(--text-2xs) / 1.4 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--milidetik-cat); }
+.milidetik-title { font: 600 clamp(22px, 4.6vw, 30px) / var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-tight); color: var(--ink-1); }
+.milidetik-lede { font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+
+/* Susunan */
+.milidetik-layout { display: grid; gap: var(--space-4); align-items: start; }
+.milidetik-main { display: grid; gap: var(--space-3); width: 100%; }
+.milidetik-side { display: grid; gap: var(--space-3); align-content: start; }
+
+.milidetik-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.milidetik-status { flex: 1 1 190px; font: 600 var(--text-sm) / 1.4 var(--font-ui); color: var(--ink-2); }
+.milidetik-meta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.milidetik-btn { padding: 0 var(--space-3); white-space: nowrap; }
+.milidetik-btn svg, .milidetik-icon-btn svg { flex: none; }
+.milidetik-icon-btn { flex: none; width: 44px; padding: 0; }
+
+/* Panggung reaksi */
+.milidetik-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--paper-2);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+.milidetik-stage[data-paused='true'] { cursor: default; }
+.milidetik-stage[data-phase='waiting'] { background: var(--danger); border-color: var(--danger); color: var(--paper-0); }
+.milidetik-stage[data-phase='go'] { background: var(--ok); border-color: var(--ok); color: var(--paper-0); }
+.milidetik-stage[data-phase='done'] { background: var(--paper-0); border-color: var(--line-3); color: var(--ink-1); }
+.milidetik-stage[data-phase='early'] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink-1); }
+.milidetik-stage[data-phase='go'] { animation: milidetik-go 0.2s var(--ease-out); }
+.milidetik-stage[data-phase='early'] { animation: milidetik-nudge 0.24s var(--ease-out); }
+.milidetik-face { display: grid; justify-items: center; gap: var(--space-2); max-width: 34ch; }
+.milidetik-face-title { font: 700 clamp(26px, 6vw, 40px) / var(--leading-tight) var(--font-display); letter-spacing: var(--tracking-tight); }
+.milidetik-face-hint { font: 500 var(--text-sm) / 1.5 var(--font-ui); opacity: 0.9; }
+.milidetik-result { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; }
+.milidetik-result-value { font: 700 clamp(48px, 13vw, 88px) / 0.95 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-tight); }
+.milidetik-result-unit { font: 600 var(--text-xl) / 1 var(--font-mono); opacity: 0.78; }
+
+.milidetik-paused { padding: var(--space-2) var(--space-3); border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-2); font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+
+.milidetik-counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.milidetik-counter { display: grid; gap: 2px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.milidetik-counter-label { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.milidetik-counter-value { font: 600 var(--text-lg) / 1.15 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); white-space: nowrap; }
+
+/* Samping */
+.milidetik-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.milidetik-stat { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-0); }
+.milidetik-stat-label { font: 600 var(--text-2xs) / 1.3 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); }
+.milidetik-stat-value { font: 600 var(--text-md) / 1.15 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+
+.milidetik-history { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.milidetik-history-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.milidetik-history-list { display: grid; gap: 4px; max-height: 232px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.milidetik-history-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 4px 8px; border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-1); }
+.milidetik-history-index { font: 600 var(--text-2xs) / 1.4 var(--font-mono); color: var(--ink-3); }
+.milidetik-history-value { font: 600 var(--text-sm) / 1.4 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+.milidetik-history-empty { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+
+.milidetik-keys { display: grid; gap: 6px; padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.milidetik-keys-title { font: 700 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ink-3); }
+.milidetik-keys-list { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.milidetik-key-item { display: inline-flex; align-items: center; gap: 6px; font: 500 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-2); }
+.milidetik-kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); box-shadow: 0 1.5px 0 var(--line-3); background: var(--paper-1); font: 600 var(--text-2xs) / 1.4 var(--font-mono); color: var(--ink-2); text-align: center; white-space: nowrap; }
+
+.milidetik-figure-card { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line-1); border-radius: var(--radius-md); background: var(--paper-0); }
+.milidetik-figure { display: grid; gap: 6px; margin: 0; }
+.milidetik-figure-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-1); border-radius: var(--radius-sm); }
+.milidetik-credit { font: 500 var(--text-2xs) / 1.4 var(--font-ui); color: var(--ink-3); }
+.milidetik-credit a { color: inherit; }
+.milidetik-guide-open { justify-self: start; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); }
+
+/* Panduan */
+.milidetik-guide { display: grid; gap: var(--space-3); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.milidetik-guide-lead { font-size: var(--text-md); color: var(--ink-1); }
+.milidetik-guide-rules { display: grid; gap: var(--space-2); padding-left: var(--space-5); list-style: decimal; }
+.milidetik-guide-rules strong { color: var(--ink-1); }
+.milidetik-guide-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 12px; font: 400 var(--text-xs) / 1.8 var(--font-ui); color: var(--ink-2); }
+.milidetik-guide-keys li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.milidetik-guide-foot { font: 400 var(--text-xs) / 1.5 var(--font-ui); color: var(--ink-3); }
+.milidetik-guide-start { justify-self: start; }
+
+/* Konfirmasi reset */
+.milidetik-confirm { display: grid; gap: var(--space-4); font: 400 var(--text-sm) / 1.6 var(--font-ui); color: var(--ink-2); }
+.milidetik-confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+
+/* Gerak */
+@keyframes milidetik-go {
+  0% { transform: scale(0.985); }
+  100% { transform: scale(1); }
+}
+@keyframes milidetik-nudge {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-6px); }
+  65% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Lebar */
+@media (min-width: 900px) {
+  .milidetik-root { gap: var(--space-5); padding-top: var(--space-4); }
+  .milidetik-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); gap: var(--space-5); }
+  .milidetik-stage { min-height: 320px; }
+}
+@media (max-width: 899px) {
+  .milidetik-main, .milidetik-side { width: min(100%, 560px); margin-inline: auto; }
+  .milidetik-stage { min-height: 240px; }
+}
+@media (max-width: 420px) {
+  .milidetik-root { padding-top: var(--space-2); }
+  .milidetik-btn { padding: 0 var(--space-2); }
+  .milidetik-stage { min-height: 220px; padding: var(--space-5) var(--space-3); }
+  .milidetik-counter { padding: var(--space-2); }
+  .milidetik-counter-value { font-size: var(--text-sm); }
+}
+@media (max-width: 360px) {
+  .milidetik-btn { font-size: var(--text-xs); }
+  .milidetik-counter-label { letter-spacing: normal; }
+}
+
+/* Gerak dikurangi: semua animasi dan transisi mati, panggung tetap langsung terbaca */
+@media (prefers-reduced-motion: reduce) {
+  .milidetik-root *, .milidetik-root *::before, .milidetik-root *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion='1'] .milidetik-root *,
+html[data-reduced-motion='1'] .milidetik-root *::before,
+html[data-reduced-motion='1'] .milidetik-root *::after,
+.milidetik-root[data-calm='true'] *,
+.milidetik-root[data-calm='true'] *::before,
+.milidetik-root[data-calm='true'] *::after { animation: none !important; transition: none !important; }
