@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 8 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`).
-- **Total game target:** 35/71 selesai dan ter-commit (Batch 1-3 = 26 game, ditambah 9 game Batch 4 di atas; `minesweeper-tactical` sedang dikerjakan). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
-- **File terakhir di-push:** `test(hex-territory-capture): unit test papan heksagon, kemenangan, undo, AI, dan parseSave` (`c052388`).
-- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (16 file, 152 tes, termasuk unit test baru untuk `circuit-flow-connect`, `laser-mirror-labyrinth`, `hex-territory-capture`, `sliding-2048-plus`), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, CI GitHub Pages hijau sampai `9412c5f`.
-- **Tugas persis berikutnya:** selesaikan Batch 4 (`minesweeper-tactical`), lalu Batch 5-7, satu game satu commit.
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship): 8 dari 8 selesai. Batch 2: 8 dari 8 selesai. Batch 3: 10 dari 10 selesai. Batch 4: 9 dari 9 selesai (`nonogram-matrix`, `lights-out-grid`, `sokoban-warehouse`, `tower-of-hanoi-speedrun`, `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `sliding-2048-plus`, `minesweeper-tactical`). Batch 5: 0 dari 12.
+- **Total game target:** 36/71 selesai dan ter-commit (Batch 1-4 = 36 game). Seluruh daftar lengkap ada di bagian Batch 2-5 di bawah.
+- **File terakhir di-push:** `test(minesweeper-tactical): unit test ladang ranjau, klik aman, rantai, rekor, dan parseSave` (`5b7e534`).
+- **Status gate:** tsc 0 error, build lulus, unit seluruh tes lulus (17 file, 164 tes), npm audit --omit=dev 0 vuln, lint:slop bersih, check:classes bersih, check:csp sinkron, check:contrast lulus, Playwright e2e 104 tes lulus (sebelum Ranah), CI GitHub Pages hijau sampai `c052388`.
+- **Tugas persis berikutnya:** lanjut Batch 5 (`aim-trainer-micro`, `millisecond-reflex`, `peripheral-vision-radar`, `chimp-memory-grid`, `blind-ten-seconds`, `micro-drift-circuit`, `draw-a-perfect-circle`, `sequence-echo`, `stroop-color-clash`, `speed-typing-terminal`, dst.), satu game satu commit. `millisecond-reflex` sudah ditulis subagent dan belum di-wire.
 
 ### Fase 0, Fondasi
 
@@ -40,7 +40,7 @@
 - [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
 - [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
-### Fase 2-5, Game (35/71)
+### Fase 2-5, Game (36/71)
 
 Batch mengikuti blueprint `plan/games/BATCH_4.md`: B1 8, B2 8, B3 10, B4 9, B5 12, B6 13, B7 11. Satu game satu subagent, satu game satu commit.
 
@@ -54,8 +54,7 @@ Batch mengikuti blueprint `plan/games/BATCH_4.md`: B1 8, B2 8, B3 10, B4 9, B5 1
   - [x] `sound-wave-lab` (Getar), `mastermind-codebreaker` (Kode)
 - **Batch 4:**
   - [x] `nonogram-matrix` (Pola), `lights-out-grid` (Padam), `sokoban-warehouse` (Gudang), `tower-of-hanoi-speedrun` (Menara)
-  - [x] `laser-mirror-labyrinth` (Pantul), `circuit-flow-connect` (Sirkuit), `hex-territory-capture` (Wilayah), `sliding-2048-plus` (Geser)
-  - [ ] `minesweeper-tactical` (Ranah)
+  - [x] `laser-mirror-labyrinth` (Pantul), `circuit-flow-connect` (Sirkuit), `hex-territory-capture` (Wilayah), `sliding-2048-plus` (Geser), `minesweeper-tactical` (Ranah)
 
 ### Tooling & tes
 
